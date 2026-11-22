@@ -1,0 +1,19 @@
+{
+  "candidate": "convnext_small",
+  "encoder_state_sha256": "6c111b4ef437ac7938ec4b927b522cfcad6a2045b035125c3d7fd51fadd96b06",
+  "source_model_sha256": "46bef2de4a96f8096995f6224e2b13cb6ca27fe93399e0c4606dcae124157609",
+  "transport": {
+    "method": "pinned_hf_mirror",
+    "endpoint": "https://hf-mirror.com",
+    "repo_id": "timm/convnext_small.in12k_ft_in1k",
+    "revision": "45db0bc46e10f927840106d2763c36e6b8a2fc53",
+    "filename": "model.safetensors",
+    "sha256": "eb6f6171daa484fac5e74c28cba90de9328939c03ee96d7e163a0c421898280e",
+    "size": 200928946,
+    "metadata_source": "https://huggingface.co/api/models/timm/convnext_small.in12k_ft_in1k?blobs=true",
+    "cached": false,
+    "seconds": 177.28597250767052,
+    "attempts": 1,
+    "encoder_validation": "exact_prior_encoder_hash_and_transform_match"
+  }
+}

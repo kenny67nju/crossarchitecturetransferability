@@ -1,0 +1,8 @@
+{
+  "changed_at": "2026-11-21T21:42:21.145902+08:00",
+  "change": "transfer deadline only: max(900,size/(128KiB/s)+120), stalled-read timeout remains 30s",
+  "reason": "concurrent downloads share bandwidth; progressing transfers previously restarted",
+  "scientific_protocol_changed": false,
+  "official_size_and_sha256_still_required": true,
+  "mirror_transport_sha256": "0ffac4d7493c6389973011d485ea8234098552276f028539176f10433553f0a3"
+}

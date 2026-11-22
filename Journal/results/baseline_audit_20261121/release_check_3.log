@@ -1,0 +1,33 @@
+Saved: /private/var/folders/wh/08k8jq790vgdblwhwvkr393m0000gn/T/journal_baseline_iow0i815/paper/fig_sigma_b_flow.pdf
+Saved: /private/var/folders/wh/08k8jq790vgdblwhwvkr393m0000gn/T/journal_baseline_iow0i815/paper/fig_sigma_b_flow.png
+
+===  关键统计  ===
+全池  ρ_Sp(SA_k, frac_spe) = -0.9595  (p=3.06e-93)
+全池  ρ_Pe(SA_k, frac_spe) = -0.9615
+逐任务 ρ(SA_k, frac_spe) 范围：
+  cifar10          ρ=-0.912  p=5.48e-10  n=24
+  cifar100         ρ=-0.921  p=1.81e-10  n=24
+  dtd              ρ=-0.915  p=3.98e-10  n=24
+  fashion_mnist    ρ=-0.930  p=4.60e-11  n=24
+  flowers102       ρ=-0.917  p=3.20e-10  n=24
+  pets             ρ=-0.918  p=2.56e-10  n=24
+  svhn             ρ=-0.906  p=1.11e-09  n=24
+
+逐任务 ρ(frac_spe, LP)：
+  cifar10          ρ=+0.226  p=2.89e-01
+  cifar100         ρ=+0.643  p=7.04e-04
+  dtd              ρ=+0.525  p=8.48e-03
+  fashion_mnist    ρ=+0.438  p=3.22e-02
+  flowers102       ρ=+0.283  p=1.81e-01
+  pets             ρ=+0.758  p=1.79e-05
+  svhn             ρ=+0.070  p=7.45e-01
+
+均值（所有 7 任务）           = +0.420
+/Users/kennyliu67/.matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /var/folders/wh/08k8jq790vgdblwhwvkr393m0000gn/T/matplotlib-204p67b0 because there was an issue with the default path (/Users/kennyliu67/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/kennyliu67/.cache/fontconfig
+	/Users/kennyliu67/.fontconfig
+Matplotlib is building the font cache; this may take a moment.

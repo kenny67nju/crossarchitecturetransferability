@@ -1,0 +1,18 @@
+{
+  "changed_variants": 0,
+  "max_regret_change": 0.0,
+  "max_evaluation_count_change": 0.0,
+  "compared_selections": 70,
+  "scope": "partial VGG replacement; auxiliary score columns frozen",
+  "before_mean_width_rhos": {
+    "rankme": 0.6091267746031652,
+    "ssr_dagger": 0.3050038813865261
+  },
+  "after_mean_width_rhos": {
+    "rankme": 0.6091267746031652,
+    "ssr_dagger": 0.3050038813865261
+  },
+  "minimum_relative_boundary_gap": 0.001881786423177779,
+  "near_boundary_pairs": 0,
+  "max_rank_scale_relative_error": 1.9984014443252818e-15
+}

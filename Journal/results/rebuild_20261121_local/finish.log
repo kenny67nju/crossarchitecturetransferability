@@ -1,0 +1,5 @@
+{"state": "waiting_for_initial_queue", "updated_utc": "2026-11-20T18:07:34.480774+00:00", "supervisor_pid": 1372800, "queue_pid": 1367637, "max_retries": 2}
+{"state": "retrying_missing_workers", "updated_utc": "2026-11-21T09:02:26.462370+00:00", "supervisor_pid": 1372800, "retry_pass": 1, "coverage": {"MV": {"completed": 535, "expected": 595, "missing": 60}, "VTAB": {"completed": 133, "expected": 168, "missing": 35}, "EX": {"completed": 430, "expected": 510, "missing": 80}}}
+{"state": "retry_queue_exited", "updated_utc": "2026-11-21T10:51:33.428561+00:00", "supervisor_pid": 1372800, "returncode": 0, "retry_pass": 1}
+{"state": "auditing", "updated_utc": "2026-11-21T10:51:35.130007+00:00", "supervisor_pid": 1372800, "retry_passes": 1}
+{"state": "complete", "updated_utc": "2026-11-21T10:52:30.011906+00:00", "supervisor_pid": 1372800, "coverage": {"MV": {"completed": 595, "expected": 595, "missing": 0}, "VTAB": {"completed": 168, "expected": 168, "missing": 0}, "EX": {"completed": 510, "expected": 510, "missing": 0}}, "retry_passes": 1, "audit_passed": true, "errors": 0, "lp_warnings": 0}

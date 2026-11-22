@@ -1,0 +1,19 @@
+{
+  "candidate": "densenet121",
+  "encoder_state_sha256": "a59400bd8df037121b6020877d2f39bf363ede4d21562ac27db2d2205ff5d2fd",
+  "source_model_sha256": "69e51482a1703cfd70f0ddfaac37992fb9c1fc8e2cd617ee8f079cb40b3e374c",
+  "transport": {
+    "method": "pinned_hf_mirror",
+    "endpoint": "https://hf-mirror.com",
+    "repo_id": "timm/densenet121.ra_in1k",
+    "revision": "92007b6200e0b4a4fe68cb4e3947022a928aaaae",
+    "filename": "model.safetensors",
+    "sha256": "eae900d8ae5b3716efa7f443fcc692aeb5a7f01f72581835c03c8c495f9eda10",
+    "size": 32334434,
+    "metadata_source": "https://huggingface.co/api/models/timm/densenet121.ra_in1k?blobs=true",
+    "cached": false,
+    "seconds": 109.84271152596921,
+    "attempts": 1,
+    "encoder_validation": "exact_prior_encoder_hash_and_transform_match"
+  }
+}

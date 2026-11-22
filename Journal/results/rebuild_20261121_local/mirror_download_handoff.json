@@ -1,0 +1,6 @@
+{
+  "at": "2026-11-21T11:13:41.857407+08:00",
+  "pid": 1398400,
+  "candidate": "resnet18",
+  "reason": "Interrupted only old GitHub download before model loading; parent continues with verified mirror, this missing model is retried by existing supervisor."
+}

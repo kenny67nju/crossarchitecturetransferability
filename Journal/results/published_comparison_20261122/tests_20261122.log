@@ -1,0 +1,26 @@
+test_dual_scores_equal_direct_covariances (test_auxiliary_protocol.CovarianceIdentityTest.test_dual_scores_equal_direct_covariances) ... ok
+test_encoder_or_transform_change_rejected (test_mirror_transport.MirrorTransportTest.test_encoder_or_transform_change_rejected) ... ok
+test_mutable_revision_rejected_without_network (test_mirror_transport.MirrorTransportTest.test_mutable_revision_rejected_without_network) ... ok
+test_slow_but_progressing_transfer_keeps_hash_validation (test_mirror_transport.MirrorTransportTest.test_slow_but_progressing_transfer_keeps_hash_validation) ... ok
+test_truncated_download_retried_before_accepting_file (test_mirror_transport.MirrorTransportTest.test_truncated_download_retried_before_accepting_file) ... ok
+test_wrong_content_with_correct_size_never_accepted (test_mirror_transport.MirrorTransportTest.test_wrong_content_with_correct_size_never_accepted) ... ok
+test_changed_plan_blocks_acceptance (test_rebuild_audit.RebuildAuditTest.test_changed_plan_blocks_acceptance) ... ok
+test_consistent_artifacts_pass (test_rebuild_audit.RebuildAuditTest.test_consistent_artifacts_pass) ... ok
+test_missing_features_block_acceptance (test_rebuild_audit.RebuildAuditTest.test_missing_features_block_acceptance) ... ok
+test_prediction_corruption_blocks_acceptance (test_rebuild_audit.RebuildAuditTest.test_prediction_corruption_blocks_acceptance) ... ok
+test_missing_candidates_prevent_headline (test_rebuild_summary.SummaryTest.test_missing_candidates_prevent_headline) ... ok
+test_default_disco_pca_path (test_scoring.ScoringTest.test_default_disco_pca_path) ... ok
+test_full_ambient_subspace_is_unique (test_scoring.ScoringTest.test_full_ambient_subspace_is_unique) ... ok
+test_invalid_inputs (test_scoring.ScoringTest.test_invalid_inputs) ... ok
+test_joint_rotation_and_independent_scaling (test_scoring.ScoringTest.test_joint_rotation_and_independent_scaling) ... ok
+test_near_tie_flagged_without_changing_k (test_scoring.ScoringTest.test_near_tie_flagged_without_changing_k) ... ok
+test_optional_class_count_only_scales (test_scoring.ScoringTest.test_optional_class_count_only_scales) ... ok
+test_rank_deficient_nullspace_rejected (test_scoring.ScoringTest.test_rank_deficient_nullspace_rejected) ... ok
+test_rank_scale_invariance (test_scoring.ScoringTest.test_rank_scale_invariance) ... ok
+test_results_are_json_serializable (test_scoring.ScoringTest.test_results_are_json_serializable) ... ok
+test_tied_boundary_is_rejected (test_scoring.ScoringTest.test_tied_boundary_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.187s
+
+OK

@@ -1,0 +1,180 @@
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\floatname{algorithm}{算法}
+\maketitle
+\begin{abstract}
+RankMe 用有效秩评估预训练表示，但跨架构比较可能受到特征宽度混淆。在固定长宽比的各向同性随机特征模型下，其有效秩按 $\Theta(d)$ 缩放。子空间校正排序（SCR）在目标谱之外，引入同一候选编码器内部的目标--参考几何。默认成员 \SSRdag 用对数有效秩减去对数子空间对齐度。本文重新提取三个固定候选池的全部特征并重建线性探针真值，得到 1273 个池--模型--目标记录。在 22 个池--任务单元上，\SSRdag 相比 RankMe 将平均选择遗憾从 $\MeanRM$ 降至 $\MeanSSR$；差值为 $\MainDiff$，按目标名称聚类的 95\% 区间为 $[\MainLow,\MainHigh]$。宽度关联减弱但未消失。辅助实验同时限定了这一结论：部分谱截断及内在维度对照的平均遗憾低于默认分数；两阶段筛选节省名义候选评估次数，但损失选择质量；参考组成及保留子空间维数影响结果。这些发现支持参考相对几何在所重建模型池中的价值，但不支持普遍优越性或稳健低预算选择的更强主张。
+\end{abstract}
+
+\section{引言}
+当模型库包含多种架构和预训练方案时，无目标标签的编码器选择具有实际价值。RankMe~\citep{garrido2023rankme} 按特征奇异值归一化分布的熵排序；其同架构验证不足以保证跨宽度比较的可靠性。timm 和 torchvision 中的 ResNet、ViT、ConvNeXt、EfficientNet 等表示具有不同的输出维度~\citep{wightman2019timm,he2016resnet,dosovitskiy2021vit,liu2022convnext,tan2019efficientnet}。
+
+本文区分解释性结果与经验选择规则。在明确的各向同性模型下，有效秩随维度增长；目标谱还缺少目标子空间相对于同一编码器所提取其他数据的方向信息。SCR 通过固定、与目标分离的参考集补充这一信息。上述两点均不证明较低对齐度必然对应较高下游准确率。
+
+本 Journal 工作版本使用完整重建的 MV/VTAB/EX 基准。主要比较固定候选支持，采用各编码器官方预处理且只执行一次，并统一线性探针实现。按目标聚类后，SSR 相对 RankMe 的总体优势仍得到支持。然而，新辅助实验改变了部分原有主张：默认两阶段方案并非测试中的最佳流程，原四参考组合没有改善默认结果，谱截断也是有竞争力的对照。本文同时报告这些结果。
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{fig_method_overview.pdf}
+\caption{目标谱可以相同，而相对于参考的夹角不同。每个候选将两组输入编码到自身特征空间，候选之间仅比较标量分数。柱形图对应重建后的 22 单元结果。}
+\label{fig:overview}
+\end{figure}
+
+\paragraph{贡献。}
+本文提供针对 RankMe 的宽度缩放论证、联合基变换不变的关系型分数，以及完整重建的经验比较。完整支持上的辅助分析界定收益范围，并揭示更强筛选和稳健性主张的失败。理论结论涉及有效秩缩放；经验结论涉及所评估候选池上的模型选择。
+
+\section{评估协议}
+\label{sec:setup}
+\paragraph{冻结支持。}
+MV 包含 35 个多变体架构组的 119 个候选名称和五个目标；VTAB 包含 24 个架构和七个非参考目标；EX 包含 35 个架构组的 51 个候选名称和十个目标。对应宽度范围为 $[192,4096]$、$[192,2048]$、$[192,4096]$。所有目标比较均排除参考集 STL-10。$595+168+510=1273$ 个池记录对应 1177 个不同的模型--任务计算，差异来自 MV 与 VTAB 共享部分缓存。历史 SSL、不在 119 名称支持内的单例 MV 条目及旧的不完整辅助表不用于支持本版本结论。
+
+\paragraph{候选名称与实际编码器。}
+使用 timm 1.0.30 和 torchvision 0.20.1 解析冻结名称后，MV、VTAB、EX 分别对应 87、24、50 个不同的权重状态与预处理组合。35 个名义 MV 组中，只有 28 个包含至少两个不同的实际组合。别名条目的分数和 LP 准确率完全一致。按该组合去重，不改变任何 RankMe 或 SSR 的选择遗憾，但会改变均匀随机选择的权重。主表保留声明的名称支持以便比较。因此，候选评估次数是名义条目次数，不代表独立编码器数或硬件加速比；哈希审计记录全部别名。
+
+\paragraph{特征与样本。}
+MV 和 VTAB 每个目标以 seed=42 无放回抽取 1000 张图像；EX 使用声明的完整训练划分。默认参考从 STL-10 的 5000 张训练图像中以 seed=42 抽取 1000 张。CIFAR-10/100、DTD、Flowers-102、Food-101、Fashion-MNIST、SVHN 使用训练集；Pets、FGVC-Aircraft 使用 trainval；EuroSAT 使用其可用图像集合。目标与参考均只执行一次对应权重的官方评估变换。变换仍随编码器而异，并非所有架构采用相同预处理。VGG 保留 4096 维隐藏全连接表示。本次不复用历史目标特征或 LP 真值。
+
+\paragraph{真值与信息预算。}
+每个模型--目标单元使用 seed=0 的分层 80/20 划分，训练 $C=1$ 的 $\ell_2$ 正则逻辑回归；StandardScaler 仅在训练部分拟合，优化器为 lbfgs，最多迭代 1000 次。遗憾为同一池、同一任务的最优候选 LP 准确率减去所选准确率。零标签规则不使用目标标签；类别数因子可省略而不改变任务内排序。有标签对照在整个评分样本上使用目标标签，属于单独的特权信息诊断，不是零标签比较，也不是仅使用验证集标签的监督模型选择协议。
+
+\paragraph{统计与来源。}
+22 个单元包含十个目标名称。主区间按目标名称聚类、以 seed=42 重采样 100000 次，同一目标的各池单元一起抽取；五任务流程区间按 MV 任务重采样。这些区间以固定目标样本、编码器和 LP 划分为条件，不包含重新预训练的不确定性。170 个模型阶段全部通过产物检查，没有未解决失败、LP 收敛警告或默认子空间边界歧义。下载使用固定官方版本及文件哈希，镜像仅改变传输路径。附录~\ref{app:repro} 给出证据与检查范围。
+
+\section{宽度依赖与关系几何}
+RankMe 定义 $p_i=\sigma_i/\sum_j\sigma_j$，$\reff(H)=\exp(-\sum_{i:p_i>0}p_i\log p_i)$。
+\begin{lemma}[Marchenko--Pastur 缩放]
+\label{lem:mp_zh}
+令 $H\in\mathbb R^{n\times d}$ 的各行独立同分布于 $\mathcal N(0,\sigma^2I_d)$，其中 $\sigma>0$。当 $n,d\to\infty$ 且 $\gamma=n/d\in(0,\infty)$ 固定时，$\reff(H)/d\to c(\gamma)>0$ 几乎处处成立，其中 $c(\gamma)$ 仅依赖长宽比。因此 $\reff(H)=\Theta(d)$。
+\end{lemma}
+令 $\lambda_i=\sigma_i^2/(n\sigma^2)$，包括全部 $d$ 个特征值，并记 $S_d=d^{-1}\sum_i\sqrt{\lambda_i}$，则
+\[
+\log\reff(H)=\log d+\log S_d-\frac{1}{2S_dd}\sum_i\sqrt{\lambda_i}\log\lambda_i.
+\]
+利用零点处的连续延拓和给定随机矩阵模型可得结论，证明见附录~\ref{app:proofs}。这不是对预训练表示拟合的缩放定律；旋转不变性也不能单独推出任意分数随宽度单调变化。
+\input{rebuild_tables/width_zh}
+\begin{figure}[htbp]
+\centering\includegraphics[width=.80\linewidth]{fig_reff_d_scatter.pdf}
+\caption{架构组平均有效秩与宽度。VTAB 对七个非参考目标取平均，EX 对十个目标取平均。相关性为描述性结果，斜率为一的虚线仅作视觉参考。}
+\label{fig:width}
+\end{figure}
+表~\ref{tab:width} 显示三个池都存在明显宽度关联。MV 上校正将平均分数--宽度相关从 0.741 降至 0.335，将分数--LP 相关从 0.012 提高到 0.144。剩余宽度依赖及较弱预测相关限制了该解释。宽度--准确率关联与分数--宽度关联不同，均不识别改变宽度的因果效应。
+
+\section{子空间校正排序}
+\label{sec:ssr}
+对候选编码器 $m$，$H_{m,T}$ 与 $H_{m,R}$ 为同一 $d_m$ 维空间中的未中心化目标、参考特征。令 $V_T,V_R\in\mathbb R^{d_m\times k_m}$ 包含其领先右奇异向量，$k_m=\min\{k,n_T,n_R,d_m\}$，定义
+\[
+\mathrm{SA}_k(H_{m,T},H_{m,R})=\frac{\|V_T^\top V_R\|_F^2}{k_m}
+=\frac1{k_m}\sum_{i=1}^{k_m}\cos^2\theta_i.
+\]
+SCR 为 $(\log\reff+\beta g(\mathrm{SA}_k))/\log C(T)$ 这一分数族，其中 $g$ 递减、$\beta\ge0$。默认成员为
+\[
+\SSRdag=\frac{\log\reff(H_{m,T})-\log\max(\mathrm{SA}_k,10^{-12})}{\log C(T)}.
+\]
+主比较始终保留 $k=20$、$\beta=1$ 及原始 STL-10 参考。共同正因子 $1/\log C(T)$ 不影响任务内排序。加法对照使用 $\log\reff-\mathrm{SA}_k$，其选择结果与加入 $1-\mathrm{SA}_k$ 相同。
+
+\begin{proposition}[关系性与联合基变换不变性]
+\label{prop:nonrot_zh}
+假设保留奇异子空间唯一，或在并列块内一致地传输选定子空间。对任意 $Q\in O(d_m)$，将 $(H_{m,T},H_{m,R})$ 同时替换为 $(H_{m,T}Q,H_{m,R}Q)$ 保持对齐度及 \SSRdag 不变。一般地，\SSRdag 不能仅由目标奇异值确定。
+\end{proposition}
+不同候选的子空间从不直接比较。实现采用全局幅度归一化的 float64 SVD，有效秩纳入全部正奇异值，并拒绝非唯一 top-$k$ 边界，而非独立任意选择并列方向。边界检查使用相对容差 $8\epsilon_{64}\max(n,d)$，相对间隙低于 $10^{-6}$ 时另行标记。已接受的默认和缓存辅助几何均未触发这些条件。
+
+\paragraph{类间方差诊断。}
+记 $P=V_RV_R^\top$、$Q=I-P$，$\Sigma_B$ 为按类别频率加权的目标类均值协方差。诊断量
+\[
+f_{\rm spe}=\frac{\mathrm{tr}(Q\Sigma_BQ)}{\mathrm{tr}(\Sigma_B)}
+\]
+仅在诊断阶段使用标签，测量参考子空间之外的类均值方差。在 168 个 VTAB 单元上，其与对齐度的整体 Spearman 相关为 $\FspeRho$，与 LP 的逐任务平均相关为 $\FspeLP$。该观察支持这些数据上的几何解释，不保证较低重叠对任意任务有用。
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{fig_sigma_b_flow.pdf}
+\caption{完整 VTAB 支持上的参考补空间类间方差。右图在任务内分别标准化两个量；相关均为描述性结果。标签用于此诊断，不用于 SSR 选择。}
+\label{fig:fspe}
+\end{figure}
+
+\section{完整模型池结果与对照}
+\input{rebuild_tables/headline_zh}
+SSR 减 RankMe 的平均差值为 $\MainDiff$，目标聚类 95\% 区间为 $[\MainLow,\MainHigh]$，双侧 bootstrap sign $p=\MainP$；平均遗憾降低 39.1\%。SSR 胜 17 个单元、平 3 个、负 2 个，两个负例均为 SVHN：VTAB 遗憾为 0.255 对 0.150，EX 为 0.1915 对 0.1405。这支持与 RankMe 的总体比较，不证明每任务占优或每个池内均显著。
+
+\paragraph{有竞争力的零标签对照。}
+表~\ref{tab:controls} 重算谱截断、维度归一化、校正强度及内在维度归一化。相同 22 单元上，Top-128 RankMe 平均遗憾为 0.0866，低于 SSR 的 $\MeanSSR$；Top-128 减 SSR 的探索性差值为 $-0.0047$，目标聚类区间为 $[-0.0412,0.0397]$，故该均值顺序不确立优越性；校正强度对照中的 $\alpha$ 为 $-\log\mathrm{SA}$ 的系数，即对数分数族中的 $\beta=\alpha$；测试的 $\alpha=2$ 为 0.0862。MV 上 $R_{\rm UID}=\log\reff/\mathrm{UID}$ 为 0.091，也低于默认 SSR 的 0.137。这些是固定网格上的探索性比较，未经独立验证，不能据此重选默认配置。它们否定了所有截断或维度相关替代方案都更差的笼统表述。直接减去 $\log d$ 在 MV 与 VTAB 上仍表现较弱。
+\input{rebuild_tables/controls_zh}
+
+\paragraph{去除 VGG 与族内行为。}
+从 MV 去除三个 VGG 条目后，在 116 个候选上 RankMe/SSR 遗憾保持 0.157/0.137。EX 去除 VGG 后，在 50 个条目上变为 0.0971/0.0660；oracle 同样在受限支持内重算。因此 EX 差距相当程度上依赖 VGG 的纳入，但方向保留。175 个 MV 架构--任务组中，128 个具有非常数 LP 和分数；RankMe 与 SSR 的平均族内 Spearman 相关分别为 $\WithinRM$、$\WithinSSR$。别名和 LP 并列限制这些诊断，本文不推断普遍的族内优胜者。
+
+\paragraph{有标签比较。}
+在全部 MV/VTAB 单元上，以 PCA-128 和 $G=6,8$ 谱分组计算 DiSCO~\citep{zhang2025disco}。另外区分采用总协方差的正则化 H-score：$H_\lambda=\mathrm{tr}[(\Sigma_W+\Sigma_B+\lambda I)^{-1}\Sigma_B]$，与历史实现 $F_\lambda=\mathrm{tr}[(\Sigma_W+\lambda I)^{-1}\Sigma_B]$，其中 $\lambda=10^{-4}$。后者尽管在旧代码中名为 H-score，实际是正则化 Fisher 类间分离分数。H 的总协方差定义对应 H-score 形式~\citep{bao2019hscore}，本文明确额外加入岭项。两者均不作为零标签证据。本版本移除旧 LogME、NCTI、LEEP 聚类代理数值，也不沿用未重建的 EX/SSL DiSCO 数值。
+\input{rebuild_tables/labeled_zh}
+
+\section{两阶段筛选与混合预算}
+\label{sec:twostage}
+在 35 个冻结 MV 架构组中，各取字典序最小的候选作为规范代表。第一阶段按代表分数选组，第二阶段对所选组内全部变体排序；分数并列按候选字典序处理。每任务需 $35+|V_{a^*}|$ 次评估，复用规范代表时减一，参考初始化另计。
+\input{rebuild_tables/pipelines_zh}
+默认 SSR$\to$RankMe（S5）不复用/复用时平均需要 37.2/36.2 次名义评估，平铺方案为 119 次；S5 遗憾为 0.151，而平铺 SSR 和 RankMe$\to$RankMe 均为 0.137；S5 均值也接近均匀随机的 0.1515。相对平铺 RankMe，差值仅为 $-0.006$，五任务 bootstrap 区间 $[-0.042,0.021]$；相对平铺 SSR，差值为 $+0.014$，区间 $[0,0.030]$。因此，重建结果既未确立相对平铺 RankMe 的统计可靠收益，也不支持对平铺 SSR 无损压缩的主张。UID$\to$RankMe 达到 0.102，是所测两阶段零标签规则中均值最优者，同样受任务数较少的限制。
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{fig_pareto.pdf}
+\caption{表~\ref{tab:pipelines} 中的 MV 策略 S1--S9。左侧为遗憾及任务 bootstrap 区间，右侧为不复用的名义评估次数。次数不是耗时，也不包含参考初始化。}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{混合预算实验。}
+对 $K\in\{1,3,5,10,15,20,25,30,35\}$，使用 seed=42 各抽取 100 组架构子集，并在任务及对照方法间共享。第一阶段使用目标标签，以 $H_\lambda$ 或 $F_\lambda$ 评估 $K$ 个代表，第二阶段使用 RankMe。K 是使用标签的架构评估数，不是标签数。在 $K=5$ 时 H/F 遗憾为 0.1513/0.1474；$K=35$ 时均为 0.230。更多代表评估没有单调改善流程。良好的平铺评分不必然带来良好的规范代表筛选或变体选择。
+\begin{figure}[htbp]
+\centering\includegraphics[width=.85\linewidth]{fig_costsplit.pdf}
+\caption{五个 MV 任务上每个预算平均 100 次子集实验。早期较强的混合预算收益未在重建协议下复现。}
+\label{fig:mixed}
+\end{figure}
+
+\section{参考与参数敏感性}
+\paragraph{参考组成。}
+参考集合均在评分前指定。每个候选独立编码目标和参考，先排除与目标同名的数据集，再对对齐度取中位数，随后应用对数校正；不根据目标标签或 LP 选择参考。完整 VTAB 支持上的四参考组合为 0.0843，单参考为 0.0807；五参考组合为 0.0400。增加参考并非总是有利，五参考的较好结果仍是探索性发现，不替换默认设置。
+\input{rebuild_tables/references_zh}
+
+\paragraph{子空间维数。}
+表~\ref{tab:k} 固定样本、LP 和参考。$k=5$ 时 MV/VTAB 遗憾为 0.1080/0.0514，$k=100$ 时为 0.1640/0.1329。结果展示参数敏感性，而非参数不敏感。本文保留本次运行前冻结的 $k=20$；推荐其他取值前需要独立验证。
+\input{rebuild_tables/k_zh}
+\begin{figure}[H]
+\centering\includegraphics[width=.80\linewidth]{fig_k_sensitivity.pdf}
+\caption{保留子空间维数的敏感性。虚线标记保持不变的默认 $k=20$。}
+\end{figure}
+
+\paragraph{参考样本量与组成。}
+固定 1000 图像缓存内，三个种子的 100/250/500 图像嵌套随机子集给出 0.0807--0.0821 的 VTAB 遗憾，完整缓存为 0.0807。这以原始主样本为条件。为进一步检验重新抽样，本文从 STL-10 全部 5000 张训练图像中用 seed=43、44 各抽取 1000 张，与原 seed=42 对照，并使用 100/250/500/1000 的嵌套前缀。编码器及目标 LP 始终固定，新提取前严格检查权重状态和变换。独立主样本结果见表~\ref{tab:independent_reference}；三个样本不足以证明参考域层面的稳健性。
+\input{rebuild_tables/independent_reference_zh}
+\input{independent_reference_result_zh}
+
+\section{讨论与结论}
+完整重建保留了 SSR 相对 RankMe 的总体平均优势，以及校正降低宽度关联的证据。但更强的主张没有全部保留：SSR 并非所测零标签分数中平均遗憾最低者，两阶段不是近乎无损，增加有标签筛选不保证收益，四参考组合也没有改善选择。这些限定是实质性结果。
+
+理论保证仍限于各向同性有效秩缩放和联合基变换不变性。低对齐度可能来自噪声而非有用结构。官方变换提高来源可追溯性，但仍因编码器而异，未隔离预处理的因果影响。LP、样本种子和权重固定；任务数量有限且存在跨池重复。参考及参数扫描属于探索性分析，没有独立的模型选择任务验证集。别名限制名义候选池的有效多样性。后续研究需要在独立任务上比较更强的零标签对照，以维度基准校准参考相对几何，并按实际部署成本验证筛选策略。
+
+在重建的 22 单元基准上，SSR 将平均遗憾从 $\MeanRM$ 降至 $\MeanSSR$，差值的目标聚类区间不跨零。这是得到支持的主要结论；新增负结果与敏感性结果界定了后续期刊研究基础的适用范围。
+
+\paragraph{致谢与利益声明。}
+本研究得到“111 Center”（B26023）及教育部基础与交叉学科突破计划（JYB2025XDXM118）支持。原项目亦得到华为 AI 百校计划支持。本次重建使用下述 NVIDIA L20 环境。作者声明不存在利益冲突。
+
+\begingroup
+\setlength{\bibsep}{3pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+\clearpage\appendix
+\section{证明}
+\label{app:proofs}
+\input{rebuild_proofs_zh}
+\clearpage\section{完整逐任务结果}
+\input{rebuild_tables/per_task_zh}
+\FloatBarrier\section{条件参考子采样}
+\input{rebuild_tables/cached_subsamples_zh}
+\FloatBarrier\clearpage\section{可复现性与版本边界}
+\label{app:repro}
+全部新计算和论文修改位于 \texttt{Journal/}。原会议 camera-ready 的 TeX、PDF、checklist 冻结并核对哈希。本工作副本的新经验结果仅用于 Journal 研究，不修改原投稿版本。
+
+主协议为 \texttt{journal-\allowbreak clean-\allowbreak rebuild-v1}；缓存辅助协议为 \texttt{journal-\allowbreak aux-\allowbreak cache-v1}。独立参考协议在新提取前固定主种子 42/43/44。清单保留数据索引、特征与标签哈希、权重、变换、评分设置、LP 划分、预测及逐单元完成记录。选择表保存候选身份与完整支持，分数并列确定性处理。119 名称及 24 架构辅助支持均完整，无需沿用旧的 118 名称排除。
+
+环境为一张 NVIDIA L20（约 46 GB）、Python 3.11.11、PyTorch 2.5.1+cu124、torchvision 0.20.1、timm 1.0.30、scikit-learn 1.6.1。提取 batch size=32，关闭 TF32，cuDNN 使用确定性设置。CPU SVD 使用 float64；主计算四线程，缓存辅助每 worker 两线程。不从评估条目数推断耗时或能耗收益。为适应存储容量，EX 全量特征在评分后释放，但保留谱、领先向量、样本来源、标签、LP 划分和预测；小样本特征及新参考特征保留。
+
+辅助协方差实现分别在 $n>d$ 与 $n<d$ 情形对照直接稠密协方差求解。每个缓存目标的默认有效秩和对齐度均重新计算并与主结果核对；所有组合排除当前目标，每个设置要求完整支持，并保留数值边界诊断。不以辅助结果补替缺失主候选。特征哈希证明产物身份，并不自行证明不存在任何实现错误。
+
+历史 H-score 命名已区分为 $H_\lambda$ 和 $F_\lambda$。UID 保持原 TwoNN 风格估计~\citep{facco2017estimating}：最多取 seed=42 的 500 行，三邻居搜索包含自身，保留比值大于 1.001 的项，并计算 $\sum_i[-\log(1-i/(m+1))]/\sum_i\log\mu_i$。不以目标 LP 拟合 UID。所有替代分数明确标注信息预算，不宣称穷尽最先进方法。
+
+新特征、LP 真值和权重解析不同于历史异构缓存，因此从旧 RankMe/SSR 的 0.1334/0.0689 到当前 $\MeanRM/\MeanSSR$ 的变化，不能仅归因于数值评分修订。本稿移除未获支持的历史 SSL 和辅助结论，明确报告失败的筛选假设。

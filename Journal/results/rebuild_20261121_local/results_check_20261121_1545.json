@@ -1,0 +1,146 @@
+{
+  "checked_at": "2026-11-21T15:45:51.075386+08:00",
+  "coverage": {
+    "MV": {
+      "completed": 535,
+      "expected": 595
+    },
+    "VTAB": {
+      "completed": 133,
+      "expected": 168
+    },
+    "EX": {
+      "completed": 371,
+      "expected": 510
+    }
+  },
+  "successful_phases": 144,
+  "failed_phases": 20,
+  "failures": [
+    {
+      "candidate": "efficientnet_b0.ra_in1k",
+      "phase": "small",
+      "mtime": 1795198763.671528
+    },
+    {
+      "candidate": "efficientnet_b3.ra2_in1k",
+      "phase": "small",
+      "mtime": 1795199157.7107296
+    },
+    {
+      "candidate": "efficientnet_b0",
+      "phase": "small",
+      "mtime": 1795198667.2249892
+    },
+    {
+      "candidate": "swin_small_patch4_window7_224.ms_in22k_ft_in1k",
+      "phase": "small",
+      "mtime": 1795206849.6229794
+    },
+    {
+      "candidate": "efficientnet_b2.ra_in1k",
+      "phase": "small",
+      "mtime": 1795198904.8423169
+    },
+    {
+      "candidate": "resnet18",
+      "phase": "small",
+      "mtime": 1795204578.35414
+    },
+    {
+      "candidate": "resnet18.a1_in1k",
+      "phase": "small",
+      "mtime": 1795204671.2606614
+    },
+    {
+      "candidate": "efficientnet_b2",
+      "phase": "small",
+      "mtime": 1795198866.4411023
+    },
+    {
+      "candidate": "swin_small_patch4_window7_224",
+      "phase": "small",
+      "mtime": 1795206721.6522553
+    },
+    {
+      "candidate": "efficientnet_b3",
+      "phase": "small",
+      "mtime": 1795199062.193196
+    },
+    {
+      "candidate": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "phase": "small",
+      "mtime": 1795207363.33189
+    },
+    {
+      "candidate": "swin_small_patch4_window7_224.ms_in1k",
+      "phase": "small",
+      "mtime": 1795206814.8887825
+    },
+    {
+      "candidate": "efficientnet_b0",
+      "phase": "ex",
+      "mtime": 1795220439.1206722
+    },
+    {
+      "candidate": "mixer_b16_224",
+      "phase": "ex",
+      "mtime": 1795226541.3052547
+    },
+    {
+      "candidate": "mobilenetv3_large_100",
+      "phase": "ex",
+      "mtime": 1795227645.6285172
+    },
+    {
+      "candidate": "regnety_032",
+      "phase": "ex",
+      "mtime": 1795230325.8956933
+    },
+    {
+      "candidate": "resnet18",
+      "phase": "ex",
+      "mtime": 1795230821.8795004
+    },
+    {
+      "candidate": "resnet101",
+      "phase": "ex",
+      "mtime": 1795230419.6132238
+    },
+    {
+      "candidate": "resnet152",
+      "phase": "ex",
+      "mtime": 1795230512.8757515
+    },
+    {
+      "candidate": "mobilenetv3_small_100",
+      "phase": "ex",
+      "mtime": 1795227738.5060434
+    }
+  ],
+  "lp_warnings": [],
+  "near_boundaries": [],
+  "status": {
+    "job": 165,
+    "total_jobs": 170,
+    "phase": "ex",
+    "candidate": "vit_base_patch16_224.mae",
+    "state": "running"
+  },
+  "completion": {
+    "state": "waiting_for_initial_queue",
+    "updated_utc": "2026-11-20T18:07:34.480774+00:00",
+    "supervisor_pid": 1372800,
+    "queue_pid": 1367637,
+    "max_retries": 2
+  },
+  "current_log": "EXTRACT vit_base_patch16_224.mae ex cifar10\nDONE vit_base_patch16_224.mae ex cifar10 0.8736 99.2\nEXTRACT vit_base_patch16_224.mae ex cifar100\n",
+  "free_gib": 11.006359100341797,
+  "final_audit_exists": false,
+  "complete_pool_table_exists": false,
+  "processes_alive": {
+    "1367637": true,
+    "1367786": true,
+    "1372800": true
+  }
+}

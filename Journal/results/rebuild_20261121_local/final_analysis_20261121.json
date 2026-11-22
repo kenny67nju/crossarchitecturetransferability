@@ -1,0 +1,79 @@
+{
+  "EX": {
+    "units": 10,
+    "mean": {
+      "rankme_regret": 0.17171265902766253,
+      "ssr_regret": 0.0757458686811095,
+      "random_regret": 0.10114172735434171,
+      "rankme_width_rho": 0.8959609858702755,
+      "ssr_width_rho": 0.546072349335138,
+      "rankme_lp_rho": -0.13214248878835227,
+      "ssr_lp_rho": 0.11858877480841568,
+      "width_lp_rho": -0.17868812559597094
+    },
+    "wins": 8,
+    "ties": 1,
+    "losses": 1,
+    "relative_regret_reduction": 0.5588801133822812
+  },
+  "MV": {
+    "units": 5,
+    "mean": {
+      "rankme_regret": 0.15699999999999997,
+      "ssr_regret": 0.13699999999999996,
+      "random_regret": 0.15150420168067216,
+      "rankme_width_rho": 0.740687730072632,
+      "ssr_width_rho": 0.33480201870606563,
+      "rankme_lp_rho": 0.011677491156214793,
+      "ssr_lp_rho": 0.14360358905616186,
+      "width_lp_rho": -0.10067060047497123
+    },
+    "wins": 4,
+    "ties": 1,
+    "losses": 0,
+    "relative_regret_reduction": 0.12738853503184722
+  },
+  "VTAB": {
+    "units": 7,
+    "mean": {
+      "rankme_regret": 0.11357142857142856,
+      "ssr_regret": 0.08071428571428571,
+      "random_regret": 0.10934523809523808,
+      "rankme_width_rho": 0.8849979474505584,
+      "ssr_width_rho": 0.5868920588683715,
+      "rankme_lp_rho": 0.1287523403517559,
+      "ssr_lp_rho": 0.4077170242456207,
+      "width_lp_rho": 0.08541124209263704
+    },
+    "wins": 5,
+    "ties": 1,
+    "losses": 1,
+    "relative_regret_reduction": 0.28930817610062887
+  },
+  "overall": {
+    "units": 22,
+    "target_names": 10,
+    "mean": {
+      "rankme_regret": 0.14986939046711933,
+      "ssr_regret": 0.09124812212777705,
+      "random_regret": 0.11519795220970201
+    },
+    "wins": 17,
+    "ties": 3,
+    "losses": 2,
+    "relative_regret_reduction": 0.3911490408857272,
+    "difference": -0.058621268339342274,
+    "cluster_ci": [
+      -0.1147484909342196,
+      -0.013901164595541674
+    ],
+    "cluster_p": 0.00756,
+    "wilcoxon_p_descriptive": 0.004839562804319912
+  },
+  "maximum_table_error": 1.6653345369377348e-16,
+  "unique_cells": 1177,
+  "successful_phases": 170,
+  "remaining_failed_phases": 0,
+  "resolved_failure_records": 22,
+  "mirrored_phases": 45
+}

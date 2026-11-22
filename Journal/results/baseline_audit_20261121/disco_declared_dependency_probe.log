@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<string>", line 10, in <module>
+    disco_classification(np.random.default_rng(0).normal(size=(150,192)), np.repeat([0,1,2],50))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/wh/08k8jq790vgdblwhwvkr393m0000gn/T/journal_baseline_iow0i815/code/metrics/disco.py", line 117, in disco_classification
+    from sklearn.decomposition import PCA
+  File "<string>", line 7, in declared_only
+    raise ModuleNotFoundError('scikit-learn is not declared in requirements.txt')
+ModuleNotFoundError: scikit-learn is not declared in requirements.txt

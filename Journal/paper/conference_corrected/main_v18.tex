@@ -1,0 +1,67 @@
+% Journal-only reconstructed manuscript. Original camera-ready is read-only.
+\documentclass[11pt,a4paper]{article}
+
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage{natbib}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Journal working manuscript}
+\fancyhead[R]{\small Clean reconstruction}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,multirow,array,tabularx}
+\usepackage{graphicx,subcaption}
+\usepackage{adjustbox}
+\usepackage{placeins}
+\graphicspath{{./}{../figures/}}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,
+            urlcolor=blue!70!black]{hyperref}
+\usepackage{algorithm,algpseudocode}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,enumitem,xspace,nicefrac}
+
+\newcommand{\reff}{\ensuremath{r_{\mathrm{eff}}}\xspace}
+\newcommand{\SAk}{\ensuremath{\mathrm{SA}_k}\xspace}
+\newcommand{\UID}{\ensuremath{\mathrm{UID}}\xspace}
+\newcommand{\SSRdag}{\ensuremath{\mathrm{SSR}^{\ddagger}}\xspace}
+\newcommand{\rhoSp}{\ensuremath{\rho_{\mathrm{Sp}}}\xspace}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{observation}[lemma]{Observation}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{remark}{Remark}
+\newtheorem{definition}{Definition}
+
+\title{Width Confounding in Label-Free Cross-Architecture Model Selection:\\
+       Diagnosis and Subspace Correction}
+
+\author{%
+  Qin Liu \quad Chen Zhong \quad Fengshan Zhao\thanks{Corresponding author: Fengshan Zhao, \texttt{fs.zhao@nju.edu.cn}}\\
+  State Key Laboratory of Novel Software Technology\\
+  Nanjing University, Nanjing, China
+}
+\hypersetup{unicode=true,
+  pdftitle={Width Confounding in Label-Free Cross-Architecture Model Selection: Diagnosis and Subspace Correction},
+  pdfauthor={Qin Liu, Chen Zhong, Fengshan Zhao}}
+\date{Journal working version -- 21 November 2026}
+
+
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\input{rebuild_numbers}
+
+\begin{document}
+\input{rebuild_body_en}
+\end{document}

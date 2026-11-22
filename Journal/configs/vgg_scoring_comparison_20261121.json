@@ -1,0 +1,140 @@
+{
+  "scope": "10 VGG target cells; only 5 belong to the multi119 headline support",
+  "k": 20,
+  "scales": [
+    1e-06,
+    1000000.0
+  ],
+  "cells": [
+    {
+      "variant": "vgg16_bn.torchvision_tv_v1",
+      "task": "cifar10",
+      "reference_task": "stl10",
+      "target": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_bn_p0_v2/features/single_preprocess_4096/vgg16_bn_dot_torchvision_tv_v1__cifar10.npz",
+        "sha256": "755c49e7ce72a03a64be1ac660d41c7db5cad3c447c9bdf0862f59ca53a80032"
+      },
+      "reference": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_bn_p0_v2/features/single_preprocess_4096/vgg16_bn_dot_torchvision_tv_v1__stl10.npz",
+        "sha256": "4e8d8957586c591ff248c765b60933a5b3fadabdf1a45bddf21f4a1d38324a07"
+      }
+    },
+    {
+      "variant": "vgg16_bn.torchvision_tv_v1",
+      "task": "cifar100",
+      "reference_task": "stl10",
+      "target": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_bn_p0_v2/features/single_preprocess_4096/vgg16_bn_dot_torchvision_tv_v1__cifar100.npz",
+        "sha256": "493d284dcb3ba4dbe0334ebf01b42607950e6a8cd863c3b8387116db1fb5e10d"
+      },
+      "reference": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_bn_p0_v2/features/single_preprocess_4096/vgg16_bn_dot_torchvision_tv_v1__stl10.npz",
+        "sha256": "4e8d8957586c591ff248c765b60933a5b3fadabdf1a45bddf21f4a1d38324a07"
+      }
+    },
+    {
+      "variant": "vgg16_bn.torchvision_tv_v1",
+      "task": "dtd",
+      "reference_task": "stl10",
+      "target": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_bn_p0_v2/features/single_preprocess_4096/vgg16_bn_dot_torchvision_tv_v1__dtd.npz",
+        "sha256": "eae50f170f4f2e3fbeb3e5b2f968a2a2340da2b8b9e7e14e131532e3fa8f68ce"
+      },
+      "reference": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_bn_p0_v2/features/single_preprocess_4096/vgg16_bn_dot_torchvision_tv_v1__stl10.npz",
+        "sha256": "4e8d8957586c591ff248c765b60933a5b3fadabdf1a45bddf21f4a1d38324a07"
+      }
+    },
+    {
+      "variant": "vgg16_bn.torchvision_tv_v1",
+      "task": "eurosat",
+      "reference_task": "stl10",
+      "target": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_bn_p0_v2/features/single_preprocess_4096/vgg16_bn_dot_torchvision_tv_v1__eurosat.npz",
+        "sha256": "47055de4f71aec02e7e71d3149e10373f136a6f2baaead1119091858f2c52b00"
+      },
+      "reference": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_bn_p0_v2/features/single_preprocess_4096/vgg16_bn_dot_torchvision_tv_v1__stl10.npz",
+        "sha256": "4e8d8957586c591ff248c765b60933a5b3fadabdf1a45bddf21f4a1d38324a07"
+      }
+    },
+    {
+      "variant": "vgg16_bn.torchvision_tv_v1",
+      "task": "svhn",
+      "reference_task": "stl10",
+      "target": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_bn_p0_v2/features/single_preprocess_4096/vgg16_bn_dot_torchvision_tv_v1__svhn.npz",
+        "sha256": "d539fddd477814c1c11fad204dcc50fb0973c6fd4d29a6211edac9bf00ec0d23"
+      },
+      "reference": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_bn_p0_v2/features/single_preprocess_4096/vgg16_bn_dot_torchvision_tv_v1__stl10.npz",
+        "sha256": "4e8d8957586c591ff248c765b60933a5b3fadabdf1a45bddf21f4a1d38324a07"
+      }
+    },
+    {
+      "variant": "vgg16.torchvision_tv_v1",
+      "task": "cifar10",
+      "reference_task": "stl10",
+      "target": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_p0_v2/features/single_preprocess_4096/vgg16_dot_torchvision_tv_v1__cifar10.npz",
+        "sha256": "fe00f40ee5a9077cf0d0b8e21d05c4e2eee69fae50565d17f8df28d6736e30da"
+      },
+      "reference": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_p0_v2/features/single_preprocess_4096/vgg16_dot_torchvision_tv_v1__stl10.npz",
+        "sha256": "30663e765de43948347dd219908e76ffd222c4301c7a846b6138431021739224"
+      }
+    },
+    {
+      "variant": "vgg16.torchvision_tv_v1",
+      "task": "cifar100",
+      "reference_task": "stl10",
+      "target": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_p0_v2/features/single_preprocess_4096/vgg16_dot_torchvision_tv_v1__cifar100.npz",
+        "sha256": "a5b72eec8a6e2ab69c95d8d326fd28c388f820fb42378f8c061d1f1d55d5610f"
+      },
+      "reference": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_p0_v2/features/single_preprocess_4096/vgg16_dot_torchvision_tv_v1__stl10.npz",
+        "sha256": "30663e765de43948347dd219908e76ffd222c4301c7a846b6138431021739224"
+      }
+    },
+    {
+      "variant": "vgg16.torchvision_tv_v1",
+      "task": "dtd",
+      "reference_task": "stl10",
+      "target": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_p0_v2/features/single_preprocess_4096/vgg16_dot_torchvision_tv_v1__dtd.npz",
+        "sha256": "28a595e643e4295331025c4b13072de9cfa6b8cc8b2edaf1577f9c077d218fd0"
+      },
+      "reference": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_p0_v2/features/single_preprocess_4096/vgg16_dot_torchvision_tv_v1__stl10.npz",
+        "sha256": "30663e765de43948347dd219908e76ffd222c4301c7a846b6138431021739224"
+      }
+    },
+    {
+      "variant": "vgg16.torchvision_tv_v1",
+      "task": "eurosat",
+      "reference_task": "stl10",
+      "target": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_p0_v2/features/single_preprocess_4096/vgg16_dot_torchvision_tv_v1__eurosat.npz",
+        "sha256": "fd3458dcf82629f4da89693957997702370872e5c542376c2a539d7aa1d5b7d7"
+      },
+      "reference": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_p0_v2/features/single_preprocess_4096/vgg16_dot_torchvision_tv_v1__stl10.npz",
+        "sha256": "30663e765de43948347dd219908e76ffd222c4301c7a846b6138431021739224"
+      }
+    },
+    {
+      "variant": "vgg16.torchvision_tv_v1",
+      "task": "svhn",
+      "reference_task": "stl10",
+      "target": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_p0_v2/features/single_preprocess_4096/vgg16_dot_torchvision_tv_v1__svhn.npz",
+        "sha256": "94edacf5f83bba09fb703255057532680faa8342966711cba070ea5cfdb37b4b"
+      },
+      "reference": {
+        "path": "/opt/experiments/paper06_cr_repair_20261104/runs/vgg16_p0_v2/features/single_preprocess_4096/vgg16_dot_torchvision_tv_v1__stl10.npz",
+        "sha256": "30663e765de43948347dd219908e76ffd222c4301c7a846b6138431021739224"
+      }
+    }
+  ]
+}

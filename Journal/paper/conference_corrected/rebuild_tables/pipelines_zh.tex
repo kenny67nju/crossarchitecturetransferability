@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering\small
+\caption{MV 五任务两阶段实验。CI 使用 100000 次任务 bootstrap。次数为不复用/复用规范代表，不含参考初始化；S8、S9 使用标签。}
+\label{tab:pipelines}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+策略 & 平均 LP & 遗憾 & 95\% CI & 评估次数 \\
+\midrule
+S1 Random & $0.680$ & $0.152$ & $[0.081,0.244]$ & $1/1$ \\
+S2 Flat-RankMe & $0.675$ & $0.157$ & $[0.076,0.257]$ & $119/119$ \\
+S3 Flat-\SSRdag & $0.695$ & $0.137$ & $[0.071,0.209]$ & $119/119$ \\
+S4 RankMe$\to$RankMe & $0.695$ & $0.137$ & $[0.076,0.221]$ & $38/37$ \\
+S5 \SSRdag$\to$RankMe & $0.681$ & $0.151$ & $[0.084,0.220]$ & $37.2/36.2$ \\
+S6 \SSRdag$\to$\SSRdag & $0.689$ & $0.143$ & $[0.080,0.215]$ & $37.2/36.2$ \\
+S7 $R_{\rm UID}\to$RankMe & $0.730$ & $0.102$ & $[0.048,0.156]$ & $37.4/36.4$ \\
+S8 $H_\lambda\to$RankMe & $0.602$ & $0.230$ & $[0.133,0.372]$ & $38/37$ \\
+S9 $F_\lambda\to$RankMe & $0.602$ & $0.230$ & $[0.133,0.372]$ & $38/37$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

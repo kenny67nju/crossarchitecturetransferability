@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering\small
+\caption{完整池上的固定设置对照。各池使用相同 oracle；未对 EX 重算 UID，以横线标示。参数网格仅作敏感性分析，不改变默认设置。}
+\label{tab:controls}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrr}
+\toprule
+零标签分数 & MV & VTAB & EX \\
+\midrule
+RankMe & $0.157$ & $0.114$ & $0.172$ \\
+\SSRdag & $0.137$ & $0.081$ & $0.076$ \\
+Top-128 RankMe & $0.132$ & $0.076$ & $0.071$ \\
+Top-256 RankMe & $0.148$ & $0.103$ & $0.091$ \\
+Top-512 RankMe & $0.131$ & $0.097$ & $0.098$ \\
+Top-768 RankMe & $0.155$ & $0.106$ & $0.088$ \\
+$\log r-\log d$ & $0.209$ & $0.151$ & $0.111$ \\
+$\alpha=0.5$ & $0.137$ & $0.082$ & $0.117$ \\
+$\alpha=2$ & $0.137$ & $0.081$ & $0.065$ \\
+$\log r-\mathrm{SA}$ & $0.143$ & $0.106$ & $0.153$ \\
+$\log r-\log(1-\mathrm{SA})$ & $0.198$ & $0.101$ & $0.180$ \\
+$R_{\rm UID}$ & $0.091$ & $0.045$ & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

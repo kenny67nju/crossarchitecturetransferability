@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-11-21T03:00:13.614323+08:00",
+  "coverage": {
+    "MV": {
+      "completed": 165,
+      "expected": 595
+    },
+    "VTAB": {
+      "completed": 49,
+      "expected": 168
+    },
+    "EX": {
+      "completed": 0,
+      "expected": 510
+    }
+  },
+  "successful_model_phases": 33,
+  "failures": [
+    {
+      "candidate": "efficientnet_b0.ra_in1k",
+      "phase": "small",
+      "error": "http.client.RemoteDisconnected: Remote end closed connection without response"
+    },
+    {
+      "candidate": "efficientnet_b3.ra2_in1k",
+      "phase": "small",
+      "error": "http.client.RemoteDisconnected: Remote end closed connection without response"
+    },
+    {
+      "candidate": "efficientnet_b0",
+      "phase": "small",
+      "error": "http.client.RemoteDisconnected: Remote end closed connection without response"
+    },
+    {
+      "candidate": "efficientnet_b2.ra_in1k",
+      "phase": "small",
+      "error": "urllib.error.URLError: <urlopen error [Errno 110] Connection timed out>"
+    },
+    {
+      "candidate": "efficientnet_b2",
+      "phase": "small",
+      "error": "urllib.error.URLError: <urlopen error [Errno 110] Connection timed out>"
+    },
+    {
+      "candidate": "efficientnet_b3",
+      "phase": "small",
+      "error": "http.client.RemoteDisconnected: Remote end closed connection without response"
+    }
+  ],
+  "status": {
+    "job": 40,
+    "total_jobs": 170,
+    "phase": "small",
+    "candidate": "mixer_b16_224.goog_in21k_ft_in1k",
+    "state": "running"
+  },
+  "completion": {
+    "state": "waiting_for_initial_queue",
+    "updated_utc": "2026-11-20T18:07:34.480774+00:00",
+    "supervisor_pid": 1372800,
+    "queue_pid": 1367637,
+    "max_retries": 2
+  },
+  "free_gib": 22.62145233154297,
+  "processes_alive": {
+    "1367637": true,
+    "1367786": true,
+    "1372800": true
+  },
+  "eta": {
+    "remaining_hours": [
+      24,
+      48
+    ],
+    "confidence": "low",
+    "basis": "EX 17,811,954 target images; small-sample timings extrapolate 12.3 h linearly and 19.1 h with a width adjustment, before remaining small jobs, downloads and retries. Full EX probe timings are not yet observed."
+  }
+}

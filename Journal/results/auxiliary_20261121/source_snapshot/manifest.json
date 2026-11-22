@@ -1,0 +1,16 @@
+{
+  "code/auxiliary_rebuild.py": "0c38698bd6328af0c8f22d65f3a388a1ab00107e6807799c5ae1accb422f7a37",
+  "code/summarize_auxiliary.py": "d191a078e4e710d372223e3549647a8922460fbfda49aa83f7248d9211704057",
+  "code/audit_auxiliary_results.py": "dea6ee998e458dad5653917dcc0822b3ba7fcd1f64e666fd168bb3476cd23791",
+  "code/independent_reference.py": "1c5a0d0ee875de89d6fbce3f5dd688c0d1ce5f91720ea310d88d6c84d84db300",
+  "code/parallel_reference_queue.py": "5f79b0b22b2181f70cfa7f772e8aac23320fcf7bbf1ea2b1cbc25a60b5d53328",
+  "code/audit_independent_reference.py": "bc6feb3c63b33fac1e6af69f95374f4003caf9116219fb1b021ca754ef7ce01b",
+  "code/finish_reference_run.py": "58d4a84d092a5cda6274f2ec09ec3ec85a44d57793d1739806b4a5e6e0da7be0",
+  "code/disco_aux.py": "b348916aee9e16561201563c7e113ab639b6f125d9d643c4bc37c6ba7d8d700d",
+  "code/scoring.py": "b00e59e66f6474fe4f878e891493c30b8ff99f1ea3d4b4f794e3fc2d439c38bb",
+  "code/mirror_transport.py": "0ffac4d7493c6389973011d485ea8234098552276f028539176f10433553f0a3",
+  "code/build_auxiliary_assets.py": "60964fb1d2be396ec06654aea3015411288ecb2726994502b1ab47d5896bd83e",
+  "code/build_reference_assets.py": "94bf4775b4eee82096a3044977313d81d5b285c24221b2f2f004f5229347b741",
+  "configs/auxiliary_20261121.json": "50b3e6d819c9b9bf48c601e2c2d81a41678aff9ef203609d5a24607df16c642e",
+  "configs/independent_reference_20261121.json": "4cb89e6a6af82bdcde6338ea9873ff0c55acf0d8ca5b9a1bb3808940c6bd7c51"
+}

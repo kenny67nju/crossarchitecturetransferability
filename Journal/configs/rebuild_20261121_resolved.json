@@ -1,0 +1,6995 @@
+{
+  "protocol": "journal-clean-rebuild-v1",
+  "source_scope": "new clean extraction, not historical cache reproduction",
+  "sample_seed": 42,
+  "lp_seed": 0,
+  "k": 20,
+  "small_samples": 1000,
+  "ex_samples": 0,
+  "reference_samples": 1000,
+  "batch_size": 32,
+  "num_workers": 2,
+  "cpu_threads": 4,
+  "minimum_free_gb": 8,
+  "models": [
+    {
+      "candidate": "convnext_base",
+      "pools": {
+        "MV": {
+          "arch": "convnext_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        },
+        "VTAB": {
+          "arch": "convnext_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        },
+        "EX": {
+          "arch": "convnext_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "convnext_base.fb_in22k_ft_in1k",
+        "config": {
+          "url": "https://dl.fbaipublicfiles.com/convnext/convnext_base_22k_1k_224.pth",
+          "hf_hub_id": "timm/convnext_base.fb_in22k_ft_in1k",
+          "architecture": "convnext_base",
+          "tag": "fb_in22k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "stem.0",
+          "classifier": "head.fc",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "convnext_base.fb_in22k_ft_in1k",
+      "pools": {
+        "MV": {
+          "arch": "convnext_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "convnext_base.fb_in22k_ft_in1k",
+        "config": {
+          "url": "https://dl.fbaipublicfiles.com/convnext/convnext_base_22k_1k_224.pth",
+          "hf_hub_id": "timm/convnext_base.fb_in22k_ft_in1k",
+          "architecture": "convnext_base",
+          "tag": "fb_in22k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "stem.0",
+          "classifier": "head.fc",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "convnext_small",
+      "pools": {
+        "MV": {
+          "arch": "convnext_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "VTAB": {
+          "arch": "convnext_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "EX": {
+          "arch": "convnext_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "convnext_small.in12k_ft_in1k",
+        "config": {
+          "url": "",
+          "hf_hub_id": "timm/convnext_small.in12k_ft_in1k",
+          "architecture": "convnext_small",
+          "tag": "in12k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "stem.0",
+          "classifier": "head.fc",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "convnext_small.fb_in1k",
+      "pools": {
+        "MV": {
+          "arch": "convnext_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "convnext_small.fb_in1k",
+        "config": {
+          "url": "https://dl.fbaipublicfiles.com/convnext/convnext_small_1k_224_ema.pth",
+          "hf_hub_id": "timm/convnext_small.fb_in1k",
+          "architecture": "convnext_small",
+          "tag": "fb_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "stem.0",
+          "classifier": "head.fc",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "convnext_small.in12k_ft_in1k",
+      "pools": {
+        "MV": {
+          "arch": "convnext_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "convnext_small.in12k_ft_in1k",
+        "config": {
+          "url": "",
+          "hf_hub_id": "timm/convnext_small.in12k_ft_in1k",
+          "architecture": "convnext_small",
+          "tag": "in12k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "stem.0",
+          "classifier": "head.fc",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "convnext_tiny",
+      "pools": {
+        "MV": {
+          "arch": "convnext_tiny",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "VTAB": {
+          "arch": "convnext_tiny",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "EX": {
+          "arch": "convnext_tiny",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "convnext_tiny.in12k_ft_in1k",
+        "config": {
+          "url": "",
+          "hf_hub_id": "timm/convnext_tiny.in12k_ft_in1k",
+          "architecture": "convnext_tiny",
+          "tag": "in12k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "stem.0",
+          "classifier": "head.fc",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "convnext_tiny.fb_in1k",
+      "pools": {
+        "MV": {
+          "arch": "convnext_tiny",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "convnext_tiny.fb_in1k",
+        "config": {
+          "url": "https://dl.fbaipublicfiles.com/convnext/convnext_tiny_1k_224_ema.pth",
+          "hf_hub_id": "timm/convnext_tiny.fb_in1k",
+          "architecture": "convnext_tiny",
+          "tag": "fb_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "stem.0",
+          "classifier": "head.fc",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "convnext_tiny.in12k_ft_in1k",
+      "pools": {
+        "MV": {
+          "arch": "convnext_tiny",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "convnext_tiny.in12k_ft_in1k",
+        "config": {
+          "url": "",
+          "hf_hub_id": "timm/convnext_tiny.in12k_ft_in1k",
+          "architecture": "convnext_tiny",
+          "tag": "in12k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "stem.0",
+          "classifier": "head.fc",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "deit_base_patch16_224",
+      "pools": {
+        "MV": {
+          "arch": "deit_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "EX": {
+          "arch": "deit_base_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "deit_base_patch16_224.fb_in1k",
+        "config": {
+          "url": "https://dl.fbaipublicfiles.com/deit/deit_base_patch16_224-b5f2ef4d.pth",
+          "hf_hub_id": "timm/deit_base_patch16_224.fb_in1k",
+          "architecture": "deit_base_patch16_224",
+          "tag": "fb_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "deit_base_patch16_224.fb_in1k",
+      "pools": {
+        "MV": {
+          "arch": "deit_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "deit_base_patch16_224.fb_in1k",
+        "config": {
+          "url": "https://dl.fbaipublicfiles.com/deit/deit_base_patch16_224-b5f2ef4d.pth",
+          "hf_hub_id": "timm/deit_base_patch16_224.fb_in1k",
+          "architecture": "deit_base_patch16_224",
+          "tag": "fb_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "deit_small_patch16_224",
+      "pools": {
+        "MV": {
+          "arch": "deit_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 384
+        },
+        "VTAB": {
+          "arch": "deit_small_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 384
+        },
+        "EX": {
+          "arch": "deit_small_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 384
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "deit_small_patch16_224.fb_in1k",
+        "config": {
+          "url": "https://dl.fbaipublicfiles.com/deit/deit_small_patch16_224-cd65a155.pth",
+          "hf_hub_id": "timm/deit_small_patch16_224.fb_in1k",
+          "architecture": "deit_small_patch16_224",
+          "tag": "fb_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "deit_small_patch16_224.fb_in1k",
+      "pools": {
+        "MV": {
+          "arch": "deit_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 384
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "deit_small_patch16_224.fb_in1k",
+        "config": {
+          "url": "https://dl.fbaipublicfiles.com/deit/deit_small_patch16_224-cd65a155.pth",
+          "hf_hub_id": "timm/deit_small_patch16_224.fb_in1k",
+          "architecture": "deit_small_patch16_224",
+          "tag": "fb_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "deit_tiny_patch16_224",
+      "pools": {
+        "MV": {
+          "arch": "deit_tiny",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 192
+        },
+        "VTAB": {
+          "arch": "deit_tiny_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 192
+        },
+        "EX": {
+          "arch": "deit_tiny_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 192
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "deit_tiny_patch16_224.fb_in1k",
+        "config": {
+          "url": "https://dl.fbaipublicfiles.com/deit/deit_tiny_patch16_224-a1311bcf.pth",
+          "hf_hub_id": "timm/deit_tiny_patch16_224.fb_in1k",
+          "architecture": "deit_tiny_patch16_224",
+          "tag": "fb_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "deit_tiny_patch16_224.fb_in1k",
+      "pools": {
+        "MV": {
+          "arch": "deit_tiny",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 192
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "deit_tiny_patch16_224.fb_in1k",
+        "config": {
+          "url": "https://dl.fbaipublicfiles.com/deit/deit_tiny_patch16_224-a1311bcf.pth",
+          "hf_hub_id": "timm/deit_tiny_patch16_224.fb_in1k",
+          "architecture": "deit_tiny_patch16_224",
+          "tag": "fb_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "densenet121",
+      "pools": {
+        "MV": {
+          "arch": "densenet121",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        },
+        "VTAB": {
+          "arch": "densenet121",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        },
+        "EX": {
+          "arch": "densenet121",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "densenet121.ra_in1k",
+        "config": {
+          "url": "",
+          "hf_hub_id": "timm/densenet121.ra_in1k",
+          "architecture": "densenet121",
+          "tag": "ra_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 0.95,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "features.conv0",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "densenet121.ra_in1k",
+      "pools": {
+        "MV": {
+          "arch": "densenet121",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "densenet121.ra_in1k",
+        "config": {
+          "url": "",
+          "hf_hub_id": "timm/densenet121.ra_in1k",
+          "architecture": "densenet121",
+          "tag": "ra_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 0.95,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "features.conv0",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "densenet121.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "densenet121",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "densenet121",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/densenet121-a639ec97.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "densenet169",
+      "pools": {
+        "MV": {
+          "arch": "densenet169",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1664
+        },
+        "VTAB": {
+          "arch": "densenet169",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1664
+        },
+        "EX": {
+          "arch": "densenet169",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1664
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "densenet169.tv_in1k",
+        "config": {
+          "url": "",
+          "hf_hub_id": "timm/densenet169.tv_in1k",
+          "architecture": "densenet169",
+          "tag": "tv_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "features.conv0",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "densenet169.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "densenet169",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1664
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "densenet169",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/densenet169-b2777c0a.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "densenet169.tv_in1k",
+      "pools": {
+        "MV": {
+          "arch": "densenet169",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1664
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "densenet169.tv_in1k",
+        "config": {
+          "url": "",
+          "hf_hub_id": "timm/densenet169.tv_in1k",
+          "architecture": "densenet169",
+          "tag": "tv_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "features.conv0",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "densenet201",
+      "pools": {
+        "MV": {
+          "arch": "densenet201",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1920
+        },
+        "EX": {
+          "arch": "densenet201",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1920
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "densenet201.tv_in1k",
+        "config": {
+          "url": "",
+          "hf_hub_id": "timm/densenet201.tv_in1k",
+          "architecture": "densenet201",
+          "tag": "tv_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "features.conv0",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "densenet201.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "densenet201",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1920
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "densenet201",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/densenet201-c1103571.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "densenet201.tv_in1k",
+      "pools": {
+        "MV": {
+          "arch": "densenet201",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1920
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "densenet201.tv_in1k",
+        "config": {
+          "url": "",
+          "hf_hub_id": "timm/densenet201.tv_in1k",
+          "architecture": "densenet201",
+          "tag": "tv_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "features.conv0",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "efficientnet_b0",
+      "pools": {
+        "MV": {
+          "arch": "efficientnet_b0",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        },
+        "VTAB": {
+          "arch": "efficientnet_b0",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        },
+        "EX": {
+          "arch": "efficientnet_b0",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "efficientnet_b0.ra_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/efficientnet_b0_ra-3dd342df.pth",
+          "hf_hub_id": "timm/efficientnet_b0.ra_in1k",
+          "architecture": "efficientnet_b0",
+          "tag": "ra_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv_stem",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "efficientnet_b0.ra_in1k",
+      "pools": {
+        "MV": {
+          "arch": "efficientnet_b0",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "efficientnet_b0.ra_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/efficientnet_b0_ra-3dd342df.pth",
+          "hf_hub_id": "timm/efficientnet_b0.ra_in1k",
+          "architecture": "efficientnet_b0",
+          "tag": "ra_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv_stem",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "efficientnet_b0.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "efficientnet_b0",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "efficientnet_b0",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BICUBIC\n)"
+      }
+    },
+    {
+      "candidate": "efficientnet_b2",
+      "pools": {
+        "MV": {
+          "arch": "efficientnet_b2",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1408
+        },
+        "VTAB": {
+          "arch": "efficientnet_b2",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1408
+        },
+        "EX": {
+          "arch": "efficientnet_b2",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1408
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "efficientnet_b2.ra_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/efficientnet_b2_ra-bcdf34b7.pth",
+          "hf_hub_id": "timm/efficientnet_b2.ra_in1k",
+          "architecture": "efficientnet_b2",
+          "tag": "ra_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            256,
+            256
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            8,
+            8
+          ],
+          "first_conv": "conv_stem",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "efficientnet_b2.ra_in1k",
+      "pools": {
+        "MV": {
+          "arch": "efficientnet_b2",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1408
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "efficientnet_b2.ra_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/efficientnet_b2_ra-bcdf34b7.pth",
+          "hf_hub_id": "timm/efficientnet_b2.ra_in1k",
+          "architecture": "efficientnet_b2",
+          "tag": "ra_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            256,
+            256
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            8,
+            8
+          ],
+          "first_conv": "conv_stem",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "efficientnet_b2.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "efficientnet_b2",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1408
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "efficientnet_b2",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/efficientnet_b2_rwightman-c35c1473.pth",
+        "transform": "ImageClassification(\n    crop_size=[288]\n    resize_size=[288]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BICUBIC\n)"
+      }
+    },
+    {
+      "candidate": "efficientnet_b3",
+      "pools": {
+        "MV": {
+          "arch": "efficientnet_b3",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1536
+        },
+        "VTAB": {
+          "arch": "efficientnet_b3",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1536
+        },
+        "EX": {
+          "arch": "efficientnet_b3",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1536
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "efficientnet_b3.ra2_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/efficientnet_b3_ra2-cf984f9c.pth",
+          "hf_hub_id": "timm/efficientnet_b3.ra2_in1k",
+          "architecture": "efficientnet_b3",
+          "tag": "ra2_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            288,
+            288
+          ],
+          "test_input_size": [
+            3,
+            320,
+            320
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            9,
+            9
+          ],
+          "first_conv": "conv_stem",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "efficientnet_b3.ra2_in1k",
+      "pools": {
+        "MV": {
+          "arch": "efficientnet_b3",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1536
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "efficientnet_b3.ra2_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/efficientnet_b3_ra2-cf984f9c.pth",
+          "hf_hub_id": "timm/efficientnet_b3.ra2_in1k",
+          "architecture": "efficientnet_b3",
+          "tag": "ra2_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            288,
+            288
+          ],
+          "test_input_size": [
+            3,
+            320,
+            320
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            9,
+            9
+          ],
+          "first_conv": "conv_stem",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "efficientnet_b3.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "efficientnet_b3",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1536
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "efficientnet_b3",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/efficientnet_b3_rwightman-b3899882.pth",
+        "transform": "ImageClassification(\n    crop_size=[300]\n    resize_size=[320]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BICUBIC\n)"
+      }
+    },
+    {
+      "candidate": "efficientnet_b4.ra2_in1k",
+      "pools": {
+        "MV": {
+          "arch": "efficientnet_b4",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1792
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "efficientnet_b4.ra2_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/efficientnet_b4_ra2_320-7eb33cd5.pth",
+          "hf_hub_id": "timm/efficientnet_b4.ra2_in1k",
+          "architecture": "efficientnet_b4",
+          "tag": "ra2_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            320,
+            320
+          ],
+          "test_input_size": [
+            3,
+            384,
+            384
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            10,
+            10
+          ],
+          "first_conv": "conv_stem",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "efficientnet_b4.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "efficientnet_b4",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1792
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "efficientnet_b4",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/efficientnet_b4_rwightman-23ab8bcd.pth",
+        "transform": "ImageClassification(\n    crop_size=[380]\n    resize_size=[384]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BICUBIC\n)"
+      }
+    },
+    {
+      "candidate": "inception_v3",
+      "pools": {
+        "MV": {
+          "arch": "inception_v3",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "inception_v3",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "inception_v3",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/inception_v3_google-0cc3c7bd.pth",
+        "transform": "ImageClassification(\n    crop_size=[299]\n    resize_size=[342]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "inception_v3.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "inception_v3",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "inception_v3",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/inception_v3_google-0cc3c7bd.pth",
+        "transform": "ImageClassification(\n    crop_size=[299]\n    resize_size=[342]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "inception_v3.tv_in1k",
+      "pools": {
+        "MV": {
+          "arch": "inception_v3",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "inception_v3.tv_in1k",
+        "config": {
+          "url": "https://download.pytorch.org/models/inception_v3_google-1a9a5a14.pth",
+          "hf_hub_id": "timm/inception_v3.tv_in1k",
+          "architecture": "inception_v3",
+          "tag": "tv_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            299,
+            299
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            8,
+            8
+          ],
+          "first_conv": "Conv2d_1a_3x3.conv",
+          "classifier": "fc",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "mixer_b16_224",
+      "pools": {
+        "MV": {
+          "arch": "mixer_b16",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "EX": {
+          "arch": "mixer_b16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "mixer_b16_224.goog_in21k_ft_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_mixer_b16_224-76587d61.pth",
+          "hf_hub_id": "timm/mixer_b16_224.goog_in21k_ft_in1k",
+          "architecture": "mixer_b16_224",
+          "tag": "goog_in21k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "stem.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "mixer_b16_224.goog_in21k_ft_in1k",
+      "pools": {
+        "MV": {
+          "arch": "mixer_b16",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "mixer_b16_224.goog_in21k_ft_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_mixer_b16_224-76587d61.pth",
+          "hf_hub_id": "timm/mixer_b16_224.goog_in21k_ft_in1k",
+          "architecture": "mixer_b16_224",
+          "tag": "goog_in21k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "stem.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "mnasnet1_0",
+      "pools": {
+        "MV": {
+          "arch": "mnasnet",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        },
+        "EX": {
+          "arch": "mnasnet1_0",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "mnasnet1_0",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/mnasnet1.0_top1_73.512-f206786ef8.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "mnasnet1_0.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "mnasnet",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "mnasnet1_0",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/mnasnet1.0_top1_73.512-f206786ef8.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "mnasnet_100.rmsp_in1k",
+      "pools": {
+        "MV": {
+          "arch": "mnasnet",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "mnasnet_100.rmsp_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/mnasnet_b1-74cb7081.pth",
+          "hf_hub_id": "timm/mnasnet_100.rmsp_in1k",
+          "architecture": "mnasnet_100",
+          "tag": "rmsp_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv_stem",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "mobilenet_v3_large.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "mobilenet_v3_large",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 960
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "mobilenet_v3_large",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/mobilenet_v3_large-8738ca79.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "mobilenet_v3_large.torchvision_tv_v2",
+      "pools": {
+        "MV": {
+          "arch": "mobilenet_v3_large",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 960
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "mobilenet_v3_large",
+        "weights": "IMAGENET1K_V2",
+        "url": "https://download.pytorch.org/models/mobilenet_v3_large-5c1a4163.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[232]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "mobilenet_v3_small.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "mobilenet_v3_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 576
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "mobilenet_v3_small",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "mobilenetv3_large_100",
+      "pools": {
+        "MV": {
+          "arch": "mobilenet_v3_large",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        },
+        "VTAB": {
+          "arch": "mobilenetv3_large_100",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        },
+        "EX": {
+          "arch": "mobilenetv3_large_100",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "mobilenetv3_large_100.ra_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/mobilenetv3_large_100_ra-f55367f5.pth",
+          "hf_hub_id": "timm/mobilenetv3_large_100.ra_in1k",
+          "architecture": "mobilenetv3_large_100",
+          "tag": "ra_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv_stem",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "mobilenetv3_large_100.ra_in1k",
+      "pools": {
+        "MV": {
+          "arch": "mobilenet_v3_large",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "mobilenetv3_large_100.ra_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/mobilenetv3_large_100_ra-f55367f5.pth",
+          "hf_hub_id": "timm/mobilenetv3_large_100.ra_in1k",
+          "architecture": "mobilenetv3_large_100",
+          "tag": "ra_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv_stem",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "mobilenetv3_small_100",
+      "pools": {
+        "MV": {
+          "arch": "mobilenet_v3_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        },
+        "VTAB": {
+          "arch": "mobilenetv3_small_100",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        },
+        "EX": {
+          "arch": "mobilenetv3_small_100",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "mobilenetv3_small_100.lamb_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/mobilenetv3_small_100_lamb-266a294c.pth",
+          "hf_hub_id": "timm/mobilenetv3_small_100.lamb_in1k",
+          "architecture": "mobilenetv3_small_100",
+          "tag": "lamb_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv_stem",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "mobilenetv3_small_100.lamb_in1k",
+      "pools": {
+        "MV": {
+          "arch": "mobilenet_v3_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "mobilenetv3_small_100.lamb_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/mobilenetv3_small_100_lamb-266a294c.pth",
+          "hf_hub_id": "timm/mobilenetv3_small_100.lamb_in1k",
+          "architecture": "mobilenetv3_small_100",
+          "tag": "lamb_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv_stem",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "regnet_x_3_2gf.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "regnet",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1008
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "regnet_x_3_2gf",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/regnet_x_3_2gf-f342aeae.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "regnet_y_3_2gf.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "regnet",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1512
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "regnet_y_3_2gf",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/regnet_y_3_2gf-b5a9779c.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "regnetx_032",
+      "pools": {
+        "MV": {
+          "arch": "regnet",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1008
+        },
+        "VTAB": {
+          "arch": "regnetx_032",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1008
+        },
+        "EX": {
+          "arch": "regnetx_032",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1008
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "regnetx_032.tv2_in1k",
+        "config": {
+          "url": "https://download.pytorch.org/models/regnet_x_3_2gf-7071aa85.pth",
+          "hf_hub_id": "timm/regnetx_032.tv2_in1k",
+          "architecture": "regnetx_032",
+          "tag": "tv2_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.965,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "stem.conv",
+          "classifier": "head.fc",
+          "license": "bsd-3-clause",
+          "origin_url": "https://github.com/pytorch/vision"
+        }
+      }
+    },
+    {
+      "candidate": "regnetx_032.tv2_in1k",
+      "pools": {
+        "MV": {
+          "arch": "regnet",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1008
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "regnetx_032.tv2_in1k",
+        "config": {
+          "url": "https://download.pytorch.org/models/regnet_x_3_2gf-7071aa85.pth",
+          "hf_hub_id": "timm/regnetx_032.tv2_in1k",
+          "architecture": "regnetx_032",
+          "tag": "tv2_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.965,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "stem.conv",
+          "classifier": "head.fc",
+          "license": "bsd-3-clause",
+          "origin_url": "https://github.com/pytorch/vision"
+        }
+      }
+    },
+    {
+      "candidate": "regnety_032",
+      "pools": {
+        "MV": {
+          "arch": "regnet",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1512
+        },
+        "VTAB": {
+          "arch": "regnety_032",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1512
+        },
+        "EX": {
+          "arch": "regnety_032",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1512
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "regnety_032.ra_in1k",
+        "config": {
+          "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-weights/regnety_032_ra-7f2439f9.pth",
+          "hf_hub_id": "timm/regnety_032.ra_in1k",
+          "architecture": "regnety_032",
+          "tag": "ra_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "stem.conv",
+          "classifier": "head.fc",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "regnety_032.ra_in1k",
+      "pools": {
+        "MV": {
+          "arch": "regnet",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1512
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "regnety_032.ra_in1k",
+        "config": {
+          "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-weights/regnety_032_ra-7f2439f9.pth",
+          "hf_hub_id": "timm/regnety_032.ra_in1k",
+          "architecture": "regnety_032",
+          "tag": "ra_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "stem.conv",
+          "classifier": "head.fc",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "regnety_040.ra3_in1k",
+      "pools": {
+        "MV": {
+          "arch": "regnet",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1088
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "regnety_040.ra3_in1k",
+        "config": {
+          "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-tpu-weights/regnety_040_ra3-670e1166.pth",
+          "hf_hub_id": "timm/regnety_040.ra3_in1k",
+          "architecture": "regnety_040",
+          "tag": "ra3_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "stem.conv",
+          "classifier": "head.fc",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "regnety_080.ra3_in1k",
+      "pools": {
+        "MV": {
+          "arch": "regnet",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2016
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "regnety_080.ra3_in1k",
+        "config": {
+          "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-tpu-weights/regnety_080_ra3-1fdc4344.pth",
+          "hf_hub_id": "timm/regnety_080.ra3_in1k",
+          "architecture": "regnety_080",
+          "tag": "ra3_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "stem.conv",
+          "classifier": "head.fc",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "resnet101",
+      "pools": {
+        "MV": {
+          "arch": "resnet101",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "VTAB": {
+          "arch": "resnet101",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "resnet101",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet101.a1h_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet101_a1h-36d3f2aa.pth",
+          "hf_hub_id": "timm/resnet101.a1h_in1k",
+          "architecture": "resnet101",
+          "tag": "a1h_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnet101.a1h_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet101",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet101.a1h_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet101_a1h-36d3f2aa.pth",
+          "hf_hub_id": "timm/resnet101.a1h_in1k",
+          "architecture": "resnet101",
+          "tag": "a1h_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnet101.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "resnet101",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "resnet101",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/resnet101-63fe2227.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "resnet101.torchvision_tv_v2",
+      "pools": {
+        "MV": {
+          "arch": "resnet101",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "resnet101",
+        "weights": "IMAGENET1K_V2",
+        "url": "https://download.pytorch.org/models/resnet101-cd907fc2.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[232]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "resnet152",
+      "pools": {
+        "MV": {
+          "arch": "resnet152",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "resnet152",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet152.a1h_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet152_a1h-dc400468.pth",
+          "hf_hub_id": "timm/resnet152.a1h_in1k",
+          "architecture": "resnet152",
+          "tag": "a1h_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnet152.a1h_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet152",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet152.a1h_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet152_a1h-dc400468.pth",
+          "hf_hub_id": "timm/resnet152.a1h_in1k",
+          "architecture": "resnet152",
+          "tag": "a1h_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnet152.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "resnet152",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "resnet152",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/resnet152-394f9c45.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "resnet152.torchvision_tv_v2",
+      "pools": {
+        "MV": {
+          "arch": "resnet152",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "resnet152",
+        "weights": "IMAGENET1K_V2",
+        "url": "https://download.pytorch.org/models/resnet152-f82ba261.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[232]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "resnet18",
+      "pools": {
+        "MV": {
+          "arch": "resnet18",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 512
+        },
+        "VTAB": {
+          "arch": "resnet18",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 512
+        },
+        "EX": {
+          "arch": "resnet18",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 512
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet18.a1_in1k",
+        "config": {
+          "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet18_a1_0-d63eafa0.pth",
+          "hf_hub_id": "timm/resnet18.a1_in1k",
+          "architecture": "resnet18",
+          "tag": "a1_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnet18.a1_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet18",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 512
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet18.a1_in1k",
+        "config": {
+          "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet18_a1_0-d63eafa0.pth",
+          "hf_hub_id": "timm/resnet18.a1_in1k",
+          "architecture": "resnet18",
+          "tag": "a1_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnet18.tv_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet18",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 512
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet18.tv_in1k",
+        "config": {
+          "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+          "hf_hub_id": "timm/resnet18.tv_in1k",
+          "architecture": "resnet18",
+          "tag": "tv_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bilinear",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "bsd-3-clause",
+          "origin_url": "https://github.com/pytorch/vision"
+        }
+      }
+    },
+    {
+      "candidate": "resnet34",
+      "pools": {
+        "MV": {
+          "arch": "resnet34",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 512
+        },
+        "VTAB": {
+          "arch": "resnet34",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 512
+        },
+        "EX": {
+          "arch": "resnet34",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 512
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet34.a1_in1k",
+        "config": {
+          "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet34_a1_0-46f8f793.pth",
+          "hf_hub_id": "timm/resnet34.a1_in1k",
+          "architecture": "resnet34",
+          "tag": "a1_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnet34.a1_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet34",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 512
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet34.a1_in1k",
+        "config": {
+          "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet34_a1_0-46f8f793.pth",
+          "hf_hub_id": "timm/resnet34.a1_in1k",
+          "architecture": "resnet34",
+          "tag": "a1_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnet34.tv_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet34",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 512
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet34.tv_in1k",
+        "config": {
+          "url": "https://download.pytorch.org/models/resnet34-b627a593.pth",
+          "hf_hub_id": "timm/resnet34.tv_in1k",
+          "architecture": "resnet34",
+          "tag": "tv_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bilinear",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "bsd-3-clause",
+          "origin_url": "https://github.com/pytorch/vision"
+        }
+      }
+    },
+    {
+      "candidate": "resnet50",
+      "pools": {
+        "MV": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "VTAB": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet50.a1_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet50_a1_0-14fe96d1.pth",
+          "hf_hub_id": "timm/resnet50.a1_in1k",
+          "architecture": "resnet50",
+          "tag": "a1_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnet50.a1_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet50.a1_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet50_a1_0-14fe96d1.pth",
+          "hf_hub_id": "timm/resnet50.a1_in1k",
+          "architecture": "resnet50",
+          "tag": "a1_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnet50.a2_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet50.a2_in1k",
+        "config": {
+          "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet50_a2_0-a2746f79.pth",
+          "hf_hub_id": "timm/resnet50.a2_in1k",
+          "architecture": "resnet50",
+          "tag": "a2_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnet50.a3_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet50.a3_in1k",
+        "config": {
+          "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet50_a3_0-59cae1ef.pth",
+          "hf_hub_id": "timm/resnet50.a3_in1k",
+          "architecture": "resnet50",
+          "tag": "a3_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            160,
+            160
+          ],
+          "test_input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 0.95,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            5,
+            5
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnet50.bt_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet50.bt_in1k",
+        "config": {
+          "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-weights/rw_resnet50-86acaeed.pth",
+          "hf_hub_id": "timm/resnet50.bt_in1k",
+          "architecture": "resnet50",
+          "tag": "bt_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 0.95,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models"
+        }
+      }
+    },
+    {
+      "candidate": "resnet50.c1_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet50.c1_in1k",
+        "config": {
+          "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet50_c1-5ba5e060.pth",
+          "hf_hub_id": "timm/resnet50.c1_in1k",
+          "architecture": "resnet50",
+          "tag": "c1_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnet50.c2_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet50.c2_in1k",
+        "config": {
+          "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet50_c2-d01e05b2.pth",
+          "hf_hub_id": "timm/resnet50.c2_in1k",
+          "architecture": "resnet50",
+          "tag": "c2_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnet50.fb_swsl_ig1b_ft_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet50.fb_swsl_ig1b_ft_in1k",
+        "config": {
+          "url": "https://dl.fbaipublicfiles.com/semiweaksupervision/model_files/semi_weakly_supervised_resnet50-16a12f1b.pth",
+          "hf_hub_id": "timm/resnet50.fb_swsl_ig1b_ft_in1k",
+          "architecture": "resnet50",
+          "tag": "fb_swsl_ig1b_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bilinear",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "cc-by-nc-4.0",
+          "origin_url": "https://github.com/facebookresearch/semi-supervised-ImageNet1K-models"
+        }
+      }
+    },
+    {
+      "candidate": "resnet50.gluon_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet50.gluon_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-pretrained-gluonresnet/releases/download/v0.1/gluon_resnet50_v1b-0ebe02e2.pth",
+          "hf_hub_id": "timm/resnet50.gluon_in1k",
+          "architecture": "resnet50",
+          "tag": "gluon_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://cv.gluon.ai/model_zoo/classification.html"
+        }
+      }
+    },
+    {
+      "candidate": "resnet50.ram_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet50.ram_in1k",
+        "config": {
+          "url": "https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-weights/resnet50_ram-a26f946b.pth",
+          "hf_hub_id": "timm/resnet50.ram_in1k",
+          "architecture": "resnet50",
+          "tag": "ram_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 0.95,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models"
+        }
+      }
+    },
+    {
+      "candidate": "resnet50.tv_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "resnet50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnet50.tv_in1k",
+        "config": {
+          "url": "https://download.pytorch.org/models/resnet50-0676ba61.pth",
+          "hf_hub_id": "timm/resnet50.tv_in1k",
+          "architecture": "resnet50",
+          "tag": "tv_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bilinear",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "bsd-3-clause",
+          "origin_url": "https://github.com/pytorch/vision"
+        }
+      }
+    },
+    {
+      "candidate": "resnext50_32x4d",
+      "pools": {
+        "MV": {
+          "arch": "resnext50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "resnext50_32x4d",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "resnext50_32x4d",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/resnext50_32x4d-7cdf4587.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "resnext50_32x4d.a1h_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnext50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnext50_32x4d.a1h_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-rsb-weights/resnext50_32x4d_a1h-0146ab0a.pth",
+          "hf_hub_id": "timm/resnext50_32x4d.a1h_in1k",
+          "architecture": "resnext50_32x4d",
+          "tag": "a1h_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.95,
+          "test_crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models",
+          "paper_ids": "arXiv:2110.00476"
+        }
+      }
+    },
+    {
+      "candidate": "resnext50_32x4d.tv_in1k",
+      "pools": {
+        "MV": {
+          "arch": "resnext50",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "resnext50_32x4d.tv_in1k",
+        "config": {
+          "url": "https://download.pytorch.org/models/resnext50_32x4d-7cdf4587.pth",
+          "hf_hub_id": "timm/resnext50_32x4d.tv_in1k",
+          "architecture": "resnext50_32x4d",
+          "tag": "tv_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bilinear",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "bsd-3-clause",
+          "origin_url": "https://github.com/pytorch/vision"
+        }
+      }
+    },
+    {
+      "candidate": "swin_s.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "swin_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "swin_s",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/swin_s-5e29d889.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[246]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BICUBIC\n)"
+      }
+    },
+    {
+      "candidate": "swin_small_patch4_window7_224",
+      "pools": {
+        "MV": {
+          "arch": "swin_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "VTAB": {
+          "arch": "swin_small_patch4_window7_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "EX": {
+          "arch": "swin_small_patch4_window7_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "swin_small_patch4_window7_224.ms_in22k_ft_in1k",
+        "config": {
+          "url": "https://github.com/SwinTransformer/storage/releases/download/v1.0.8/swin_small_patch4_window7_224_22kto1k_finetune.pth",
+          "hf_hub_id": "timm/swin_small_patch4_window7_224.ms_in22k_ft_in1k",
+          "architecture": "swin_small_patch4_window7_224",
+          "tag": "ms_in22k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "patch_embed.proj",
+          "classifier": "head.fc",
+          "license": "mit"
+        }
+      }
+    },
+    {
+      "candidate": "swin_small_patch4_window7_224.ms_in1k",
+      "pools": {
+        "MV": {
+          "arch": "swin_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "swin_small_patch4_window7_224.ms_in1k",
+        "config": {
+          "url": "https://github.com/SwinTransformer/storage/releases/download/v1.0.0/swin_small_patch4_window7_224.pth",
+          "hf_hub_id": "timm/swin_small_patch4_window7_224.ms_in1k",
+          "architecture": "swin_small_patch4_window7_224",
+          "tag": "ms_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "patch_embed.proj",
+          "classifier": "head.fc",
+          "license": "mit"
+        }
+      }
+    },
+    {
+      "candidate": "swin_small_patch4_window7_224.ms_in22k_ft_in1k",
+      "pools": {
+        "MV": {
+          "arch": "swin_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "swin_small_patch4_window7_224.ms_in22k_ft_in1k",
+        "config": {
+          "url": "https://github.com/SwinTransformer/storage/releases/download/v1.0.8/swin_small_patch4_window7_224_22kto1k_finetune.pth",
+          "hf_hub_id": "timm/swin_small_patch4_window7_224.ms_in22k_ft_in1k",
+          "architecture": "swin_small_patch4_window7_224",
+          "tag": "ms_in22k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "patch_embed.proj",
+          "classifier": "head.fc",
+          "license": "mit"
+        }
+      }
+    },
+    {
+      "candidate": "swin_t.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "swin_tiny",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "swin_t",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/swin_t-704ceda3.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[232]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BICUBIC\n)"
+      }
+    },
+    {
+      "candidate": "swin_tiny_patch4_window7_224",
+      "pools": {
+        "MV": {
+          "arch": "swin_tiny",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "VTAB": {
+          "arch": "swin_tiny_patch4_window7_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "EX": {
+          "arch": "swin_tiny_patch4_window7_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "swin_tiny_patch4_window7_224.ms_in1k",
+        "config": {
+          "url": "https://github.com/SwinTransformer/storage/releases/download/v1.0.0/swin_tiny_patch4_window7_224.pth",
+          "hf_hub_id": "timm/swin_tiny_patch4_window7_224.ms_in1k",
+          "architecture": "swin_tiny_patch4_window7_224",
+          "tag": "ms_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "patch_embed.proj",
+          "classifier": "head.fc",
+          "license": "mit"
+        }
+      }
+    },
+    {
+      "candidate": "swin_tiny_patch4_window7_224.ms_in1k",
+      "pools": {
+        "MV": {
+          "arch": "swin_tiny",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "swin_tiny_patch4_window7_224.ms_in1k",
+        "config": {
+          "url": "https://github.com/SwinTransformer/storage/releases/download/v1.0.0/swin_tiny_patch4_window7_224.pth",
+          "hf_hub_id": "timm/swin_tiny_patch4_window7_224.ms_in1k",
+          "architecture": "swin_tiny_patch4_window7_224",
+          "tag": "ms_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "patch_embed.proj",
+          "classifier": "head.fc",
+          "license": "mit"
+        }
+      }
+    },
+    {
+      "candidate": "tf_efficientnetv2_s",
+      "pools": {
+        "MV": {
+          "arch": "tf_efficientnet",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        },
+        "EX": {
+          "arch": "tf_efficientnetv2_s",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "tf_efficientnetv2_s.in21k_ft_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-effv2-weights/tf_efficientnetv2_s_21ft1k-d7dafa41.pth",
+          "hf_hub_id": "timm/tf_efficientnetv2_s.in21k_ft_in1k",
+          "architecture": "tf_efficientnetv2_s",
+          "tag": "in21k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            300,
+            300
+          ],
+          "test_input_size": [
+            3,
+            384,
+            384
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            10,
+            10
+          ],
+          "first_conv": "conv_stem",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "pools": {
+        "MV": {
+          "arch": "tf_efficientnet",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "tf_efficientnetv2_s.in21k_ft_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-effv2-weights/tf_efficientnetv2_s_21ft1k-d7dafa41.pth",
+          "hf_hub_id": "timm/tf_efficientnetv2_s.in21k_ft_in1k",
+          "architecture": "tf_efficientnetv2_s",
+          "tag": "in21k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            300,
+            300
+          ],
+          "test_input_size": [
+            3,
+            384,
+            384
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 1.0,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            10,
+            10
+          ],
+          "first_conv": "conv_stem",
+          "classifier": "classifier",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vgg16",
+      "pools": {
+        "MV": {
+          "arch": "vgg16",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 4096
+        },
+        "EX": {
+          "arch": "vgg16",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 4096
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "vgg16",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/vgg16-397923af.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "vgg16.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "vgg16",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 4096
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "vgg16",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/vgg16-397923af.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "vgg16.tv_in1k",
+      "pools": {
+        "MV": {
+          "arch": "vgg16",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 4096
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vgg16.tv_in1k",
+        "config": {
+          "url": "",
+          "hf_hub_id": "timm/vgg16.tv_in1k",
+          "architecture": "vgg16",
+          "tag": "tv_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bilinear",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "features.0",
+          "classifier": "head.fc",
+          "license": "bsd-3-clause"
+        }
+      }
+    },
+    {
+      "candidate": "vit_b_16.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "vit_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "vit_b_16",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/vit_b_16-c867db91.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "vit_b_32.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "vit_b32",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "vit_b_32",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/vit_b_32-d86f8d99.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "vit_base_patch16_224",
+      "pools": {
+        "MV": {
+          "arch": "vit_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "VTAB": {
+          "arch": "vit_base_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "EX": {
+          "arch": "vit_base_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+        "config": {
+          "url": "",
+          "hf_hub_id": "timm/vit_base_patch16_224.augreg2_in21k_ft_in1k",
+          "architecture": "vit_base_patch16_224",
+          "tag": "augreg2_in21k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+      "pools": {
+        "MV": {
+          "arch": "vit_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+        "config": {
+          "url": "",
+          "hf_hub_id": "timm/vit_base_patch16_224.augreg2_in21k_ft_in1k",
+          "architecture": "vit_base_patch16_224",
+          "tag": "augreg2_in21k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_base_patch16_224.augreg_in1k",
+      "pools": {
+        "MV": {
+          "arch": "vit_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "EX": {
+          "arch": "vit_base_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_base_patch16_224.augreg_in1k",
+        "config": {
+          "url": "https://storage.googleapis.com/vit_models/augreg/B_16-i1k-300ep-lr_0.001-aug_strong2-wd_0.1-do_0.1-sd_0.1--imagenet2012-steps_20k-lr_0.01-res_224.npz",
+          "hf_hub_id": "timm/vit_base_patch16_224.augreg_in1k",
+          "architecture": "vit_base_patch16_224",
+          "tag": "augreg_in1k",
+          "custom_load": true,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_base_patch16_224.augreg_in21k_ft_in1k",
+      "pools": {
+        "MV": {
+          "arch": "vit_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "EX": {
+          "arch": "vit_base_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_base_patch16_224.augreg_in21k_ft_in1k",
+        "config": {
+          "url": "https://storage.googleapis.com/vit_models/augreg/B_16-i21k-300ep-lr_0.001-aug_medium1-wd_0.1-do_0.0-sd_0.0--imagenet2012-steps_20k-lr_0.01-res_224.npz",
+          "hf_hub_id": "timm/vit_base_patch16_224.augreg_in21k_ft_in1k",
+          "architecture": "vit_base_patch16_224",
+          "tag": "augreg_in21k_ft_in1k",
+          "custom_load": true,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_base_patch16_224.dino",
+      "pools": {
+        "MV": {
+          "arch": "vit_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "EX": {
+          "arch": "vit_base_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_base_patch16_224.dino",
+        "config": {
+          "url": "https://dl.fbaipublicfiles.com/dino/dino_vitbase16_pretrain/dino_vitbase16_pretrain.pth",
+          "hf_hub_id": "timm/vit_base_patch16_224.dino",
+          "architecture": "vit_base_patch16_224",
+          "tag": "dino",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 0,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_base_patch16_224.mae",
+      "pools": {
+        "MV": {
+          "arch": "vit_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "EX": {
+          "arch": "vit_base_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_base_patch16_224.mae",
+        "config": {
+          "url": "https://dl.fbaipublicfiles.com/mae/pretrain/mae_pretrain_vit_base.pth",
+          "hf_hub_id": "timm/vit_base_patch16_224.mae",
+          "architecture": "vit_base_patch16_224",
+          "tag": "mae",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 0,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "cc-by-nc-4.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_base_patch16_224.orig_in21k_ft_in1k",
+      "pools": {
+        "MV": {
+          "arch": "vit_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "EX": {
+          "arch": "vit_base_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_base_patch16_224.orig_in21k_ft_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_base_p16_224-80ecf9dd.pth",
+          "hf_hub_id": "timm/vit_base_patch16_224.orig_in21k_ft_in1k",
+          "architecture": "vit_base_patch16_224",
+          "tag": "orig_in21k_ft_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_base_patch16_224.sam_in1k",
+      "pools": {
+        "MV": {
+          "arch": "vit_base",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        },
+        "EX": {
+          "arch": "vit_base_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_base_patch16_224.sam_in1k",
+        "config": {
+          "url": "https://storage.googleapis.com/vit_models/sam/ViT-B_16.npz",
+          "hf_hub_id": "timm/vit_base_patch16_224.sam_in1k",
+          "architecture": "vit_base_patch16_224",
+          "tag": "sam_in1k",
+          "custom_load": true,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_base_patch32_224.augreg_in1k",
+      "pools": {
+        "MV": {
+          "arch": "vit_b32",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 768
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_base_patch32_224.augreg_in1k",
+        "config": {
+          "url": "https://storage.googleapis.com/vit_models/augreg/B_32-i1k-300ep-lr_0.001-aug_medium2-wd_0.1-do_0.1-sd_0.1--imagenet2012-steps_20k-lr_0.01-res_224.npz",
+          "hf_hub_id": "timm/vit_base_patch32_224.augreg_in1k",
+          "architecture": "vit_base_patch32_224",
+          "tag": "augreg_in1k",
+          "custom_load": true,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_l_16.torchvision_tv_v1",
+      "pools": {
+        "MV": {
+          "arch": "vit_large",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "vit_l_16",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/vit_l_16-852ce7e3.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[242]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "vit_large_patch16_224.augreg_in21k_ft_in1k",
+      "pools": {
+        "MV": {
+          "arch": "vit_large",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_large_patch16_224.augreg_in21k_ft_in1k",
+        "config": {
+          "url": "https://storage.googleapis.com/vit_models/augreg/L_16-i21k-300ep-lr_0.001-aug_medium1-wd_0.1-do_0.1-sd_0.1--imagenet2012-steps_20k-lr_0.01-res_224.npz",
+          "hf_hub_id": "timm/vit_large_patch16_224.augreg_in21k_ft_in1k",
+          "architecture": "vit_large_patch16_224",
+          "tag": "augreg_in21k_ft_in1k",
+          "custom_load": true,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_small_patch16_224",
+      "pools": {
+        "MV": {
+          "arch": "vit_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 384
+        },
+        "VTAB": {
+          "arch": "vit_small_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 384
+        },
+        "EX": {
+          "arch": "vit_small_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 384
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_small_patch16_224.augreg_in21k_ft_in1k",
+        "config": {
+          "url": "https://storage.googleapis.com/vit_models/augreg/S_16-i21k-300ep-lr_0.001-aug_light1-wd_0.03-do_0.0-sd_0.0--imagenet2012-steps_20k-lr_0.03-res_224.npz",
+          "hf_hub_id": "timm/vit_small_patch16_224.augreg_in21k_ft_in1k",
+          "architecture": "vit_small_patch16_224",
+          "tag": "augreg_in21k_ft_in1k",
+          "custom_load": true,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_small_patch16_224.augreg_in1k",
+      "pools": {
+        "MV": {
+          "arch": "vit_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 384
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_small_patch16_224.augreg_in1k",
+        "config": {
+          "url": "https://storage.googleapis.com/vit_models/augreg/S_16-i1k-300ep-lr_0.001-aug_medium2-wd_0.1-do_0.0-sd_0.0--imagenet2012-steps_20k-lr_0.01-res_224.npz",
+          "hf_hub_id": "timm/vit_small_patch16_224.augreg_in1k",
+          "architecture": "vit_small_patch16_224",
+          "tag": "augreg_in1k",
+          "custom_load": true,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_small_patch16_224.augreg_in21k_ft_in1k",
+      "pools": {
+        "MV": {
+          "arch": "vit_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 384
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_small_patch16_224.augreg_in21k_ft_in1k",
+        "config": {
+          "url": "https://storage.googleapis.com/vit_models/augreg/S_16-i21k-300ep-lr_0.001-aug_light1-wd_0.03-do_0.0-sd_0.0--imagenet2012-steps_20k-lr_0.03-res_224.npz",
+          "hf_hub_id": "timm/vit_small_patch16_224.augreg_in21k_ft_in1k",
+          "architecture": "vit_small_patch16_224",
+          "tag": "augreg_in21k_ft_in1k",
+          "custom_load": true,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_small_patch16_224.dino",
+      "pools": {
+        "MV": {
+          "arch": "vit_small",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 384
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_small_patch16_224.dino",
+        "config": {
+          "url": "https://dl.fbaipublicfiles.com/dino/dino_deitsmall16_pretrain/dino_deitsmall16_pretrain.pth",
+          "hf_hub_id": "timm/vit_small_patch16_224.dino",
+          "architecture": "vit_small_patch16_224",
+          "tag": "dino",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 0,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_tiny_patch16_224",
+      "pools": {
+        "MV": {
+          "arch": "vit_tiny",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 192
+        },
+        "VTAB": {
+          "arch": "vit_tiny_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 192
+        },
+        "EX": {
+          "arch": "vit_tiny_patch16_224",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 192
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+        "config": {
+          "url": "https://storage.googleapis.com/vit_models/augreg/Ti_16-i21k-300ep-lr_0.001-aug_none-wd_0.03-do_0.0-sd_0.0--imagenet2012-steps_20k-lr_0.03-res_224.npz",
+          "hf_hub_id": "timm/vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+          "architecture": "vit_tiny_patch16_224",
+          "tag": "augreg_in21k_ft_in1k",
+          "custom_load": true,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+      "pools": {
+        "MV": {
+          "arch": "vit_tiny",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 192
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+        "config": {
+          "url": "https://storage.googleapis.com/vit_models/augreg/Ti_16-i21k-300ep-lr_0.001-aug_none-wd_0.03-do_0.0-sd_0.0--imagenet2012-steps_20k-lr_0.03-res_224.npz",
+          "hf_hub_id": "timm/vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+          "architecture": "vit_tiny_patch16_224",
+          "tag": "augreg_in21k_ft_in1k",
+          "custom_load": true,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": true,
+          "interpolation": "bicubic",
+          "crop_pct": 0.9,
+          "crop_mode": "center",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "num_classes": 1000,
+          "pool_size": null,
+          "first_conv": "patch_embed.proj",
+          "classifier": "head",
+          "license": "apache-2.0"
+        }
+      }
+    },
+    {
+      "candidate": "wide_resnet50_2",
+      "pools": {
+        "MV": {
+          "arch": "wide_resnet50_2",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "VTAB": {
+          "arch": "wide_resnet50_2",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "fashion_mnist",
+            "flowers102",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        },
+        "EX": {
+          "arch": "wide_resnet50_2",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "wide_resnet50_2.racm_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/wide_resnet50_racm-8234f177.pth",
+          "hf_hub_id": "timm/wide_resnet50_2.racm_in1k",
+          "architecture": "wide_resnet50_2",
+          "tag": "racm_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 0.95,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models"
+        }
+      }
+    },
+    {
+      "candidate": "wide_resnet50_2.racm_in1k",
+      "pools": {
+        "MV": {
+          "arch": "wide_resnet50_2",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "wide_resnet50_2.racm_in1k",
+        "config": {
+          "url": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/wide_resnet50_racm-8234f177.pth",
+          "hf_hub_id": "timm/wide_resnet50_2.racm_in1k",
+          "architecture": "wide_resnet50_2",
+          "tag": "racm_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "test_input_size": [
+            3,
+            288,
+            288
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bicubic",
+          "crop_pct": 0.875,
+          "test_crop_pct": 0.95,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "apache-2.0",
+          "origin_url": "https://github.com/huggingface/pytorch-image-models"
+        }
+      }
+    },
+    {
+      "candidate": "wide_resnet50_2.tv_in1k",
+      "pools": {
+        "MV": {
+          "arch": "wide_resnet50_2",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "svhn"
+          ],
+          "feature_dim": 2048
+        }
+      },
+      "resolved": {
+        "factory": "timm",
+        "name": "wide_resnet50_2.tv_in1k",
+        "config": {
+          "url": "https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth",
+          "hf_hub_id": "timm/wide_resnet50_2.tv_in1k",
+          "architecture": "wide_resnet50_2",
+          "tag": "tv_in1k",
+          "custom_load": false,
+          "input_size": [
+            3,
+            224,
+            224
+          ],
+          "fixed_input_size": false,
+          "interpolation": "bilinear",
+          "crop_pct": 0.875,
+          "crop_mode": "center",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "num_classes": 1000,
+          "pool_size": [
+            7,
+            7
+          ],
+          "first_conv": "conv1",
+          "classifier": "fc",
+          "license": "bsd-3-clause",
+          "origin_url": "https://github.com/pytorch/vision"
+        }
+      }
+    },
+    {
+      "candidate": "googlenet",
+      "pools": {
+        "EX": {
+          "arch": "googlenet",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1024
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "googlenet",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/googlenet-1378be20.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    },
+    {
+      "candidate": "mobilenet_v2",
+      "pools": {
+        "EX": {
+          "arch": "mobilenet_v2",
+          "tasks": [
+            "cifar10",
+            "cifar100",
+            "dtd",
+            "eurosat",
+            "fashion_mnist",
+            "fgvc_aircraft",
+            "flowers102",
+            "food101",
+            "pets",
+            "svhn"
+          ],
+          "feature_dim": 1280
+        }
+      },
+      "resolved": {
+        "factory": "torchvision",
+        "name": "mobilenet_v2",
+        "weights": "IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/mobilenet_v2-b0353104.pth",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+      }
+    }
+  ],
+  "data_root": "/opt/experiments/paper18_rebuttal_20261024/data",
+  "alternate_root": "/opt/paper35/rebuilds/public_full_clean_20261023/raw",
+  "preflight_datasets": [
+    {
+      "task": "cifar10",
+      "n": 50000,
+      "root": "/opt/experiments/paper18_rebuttal_20261024/data"
+    },
+    {
+      "task": "cifar100",
+      "n": 50000,
+      "root": "/opt/experiments/paper18_rebuttal_20261024/data"
+    },
+    {
+      "task": "dtd",
+      "n": 1880,
+      "root": "/opt/experiments/paper18_rebuttal_20261024/data"
+    },
+    {
+      "task": "eurosat",
+      "n": 27000,
+      "root": "/opt/experiments/paper18_rebuttal_20261024/data"
+    },
+    {
+      "task": "fashion_mnist",
+      "n": 60000,
+      "root": "/opt/paper35/rebuilds/public_full_clean_20261023/raw/fashion_mnist"
+    },
+    {
+      "task": "fgvc_aircraft",
+      "n": 6667,
+      "root": "/opt/experiments/paper18_rebuttal_20261024/data"
+    },
+    {
+      "task": "flowers102",
+      "n": 1020,
+      "root": "/opt/experiments/paper18_rebuttal_20261024/data"
+    },
+    {
+      "task": "food101",
+      "n": 75750,
+      "root": "/opt/experiments/paper18_rebuttal_20261024/data"
+    },
+    {
+      "task": "pets",
+      "n": 3680,
+      "root": "/opt/experiments/paper18_rebuttal_20261024/data"
+    },
+    {
+      "task": "stl10",
+      "n": 5000,
+      "root": "/opt/experiments/paper18_rebuttal_20261024/data"
+    },
+    {
+      "task": "svhn",
+      "n": 73257,
+      "root": "/opt/paper35/rebuilds/public_full_clean_20261023/raw/svhn"
+    }
+  ],
+  "preflight_failures": []
+}
