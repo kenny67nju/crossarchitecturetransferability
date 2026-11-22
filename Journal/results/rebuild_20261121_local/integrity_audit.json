@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checked_unique_cells": 1177,
+  "checked_model_phases": 170,
+  "errors": [],
+  "lp_warnings": [],
+  "near_boundaries": [],
+  "limits": "EX full feature matrices are not retained; their saved spectra, labels, splits, predictions and provenance are audited."
+}

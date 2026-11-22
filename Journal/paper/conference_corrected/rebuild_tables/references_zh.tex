@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\small
+\caption{VTAB 七任务、24 架构参考集对照。与当前目标同名的数据集先排除，再取剩余对齐度的中位数。四参考为 STL-10/CIFAR-10/Flowers/Pets；五参考另加 Fashion-MNIST。}
+\label{tab:references}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lr}
+\toprule
+参考方案 & 遗憾 \\
+\midrule
+STL-10 & $0.0807$ \\
+STL-10 + CIFAR-10 & $0.0579$ \\
+STL-10 + Flowers & $0.0807$ \\
+Four-reference LOO & $0.0843$ \\
+Five-reference LOO & $0.0400$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,28 @@
+{
+  "config": {
+    "protocol": "journal-independent-reference-v1",
+    "pool": "VTAB",
+    "reference_dataset": "STL10 train, all 5000 images eligible",
+    "master_sample_size": 1000,
+    "master_sample_seeds": [
+      42,
+      43,
+      44
+    ],
+    "sizes": [
+      100,
+      250,
+      500,
+      1000
+    ],
+    "subsets": "nested prefixes of each independently sampled 1000-image master; seed42 reuses the original cache",
+    "k": 20,
+    "target_features_and_lp": "fixed journal-clean-rebuild-v1",
+    "encoder_validation": "exact original state hash and transform representation",
+    "default_unchanged": "seed42, size1000, k20",
+    "selection_uses_labels": false,
+    "interpretation": "three master samples, no claim of comprehensive reference-domain or reference-training uncertainty"
+  },
+  "source_plan_sha256": "c3427832a743c77c3340b71cc8cc7b99805a815cc8ec4419eb035fccf02fb2ea",
+  "code_sha256": "1c5a0d0ee875de89d6fbce3f5dd688c0d1ce5f91720ea310d88d6c84d84db300"
+}

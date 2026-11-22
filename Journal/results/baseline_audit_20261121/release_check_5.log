@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "n_checks": 238,
+  "mean_ssr": 0.06886363636363632,
+  "mean_rankme": 0.13340909090909084,
+  "paired_difference": -0.06454545454545454,
+  "cluster_p": 0.00194,
+  "wilcoxon_p": 0.003284635507949972,
+  "limits": [
+    "Frozen non-VGG rows were not re-extracted.",
+    "Raw repair caches remain on server; historical provenance incomplete.",
+    "Auxiliary comparisons use explicit 118/115 supports, not 119.",
+    "k sensitivity is not established under the final evaluation protocol."
+  ]
+}

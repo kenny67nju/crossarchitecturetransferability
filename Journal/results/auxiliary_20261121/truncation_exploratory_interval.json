@@ -1,0 +1,10 @@
+{
+  "scope": "exploratory paired contrast, not adjusted for grid comparisons",
+  "contrast": "top128 RankMe minus default SSR",
+  "units": 22,
+  "difference": -0.004659713884344829,
+  "target_clustered_ci": [
+    -0.04119177968317741,
+    0.039731572711496826
+  ]
+}

@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Reference comparisons on seven VTAB tasks and 24 architectures. Remove any matching target dataset before taking median alignment. Four references are STL-10/CIFAR-10/Flowers/Pets; five additionally includes Fashion-MNIST.}
+\label{tab:references}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lr}
+\toprule
+Reference scheme & Regret \\
+\midrule
+STL-10 & $0.0807$ \\
+STL-10 + CIFAR-10 & $0.0579$ \\
+STL-10 + Flowers & $0.0807$ \\
+Four-reference LOO & $0.0843$ \\
+Five-reference LOO & $0.0400$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

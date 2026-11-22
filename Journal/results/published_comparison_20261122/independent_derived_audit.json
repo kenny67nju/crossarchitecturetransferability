@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "main_units": 22,
+  "bootstrap_replicates": 100000,
+  "cluster_ci": [
+    -0.1147484909342196,
+    -0.01390116459554167
+  ],
+  "cluster_p": 0.00756,
+  "mixed_budget_records": 9000,
+  "scale_counterexamples": [
+    {
+      "scale": 1.0,
+      "old": 2.6004900059896596,
+      "new": 2.6004900059896596
+    },
+    {
+      "scale": 1e-05,
+      "old": 1.8898815748423097,
+      "new": 2.6004900059896596
+    },
+    {
+      "scale": 1e-06,
+      "old": 1.0,
+      "new": 2.6004900059896596
+    }
+  ],
+  "tied_counterexample": {
+    "old_before": 0.5,
+    "old_after": 0.9909305909060977,
+    "new_rejects_ambiguous_input": true
+  },
+  "note": "New selection logic independently reproduced from candidate arrays; no new model or score settings selected."
+}

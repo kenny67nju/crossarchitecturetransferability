@@ -1,0 +1,41 @@
+START vgg16_bn.torchvision_tv_v1/cifar10
+DONE vgg16_bn.torchvision_tv_v1/cifar10 2.8s
+START vgg16_bn.torchvision_tv_v1/cifar100
+DONE vgg16_bn.torchvision_tv_v1/cifar100 1.9s
+START vgg16_bn.torchvision_tv_v1/dtd
+DONE vgg16_bn.torchvision_tv_v1/dtd 1.9s
+START vgg16_bn.torchvision_tv_v1/eurosat
+DONE vgg16_bn.torchvision_tv_v1/eurosat 1.9s
+START vgg16_bn.torchvision_tv_v1/svhn
+DONE vgg16_bn.torchvision_tv_v1/svhn 1.9s
+START vgg16.torchvision_tv_v1/cifar10
+DONE vgg16.torchvision_tv_v1/cifar10 2.5s
+START vgg16.torchvision_tv_v1/cifar100
+DONE vgg16.torchvision_tv_v1/cifar100 1.9s
+START vgg16.torchvision_tv_v1/dtd
+DONE vgg16.torchvision_tv_v1/dtd 1.9s
+START vgg16.torchvision_tv_v1/eurosat
+DONE vgg16.torchvision_tv_v1/eurosat 1.9s
+START vgg16.torchvision_tv_v1/svhn
+DONE vgg16.torchvision_tv_v1/svhn 1.9s
+{
+  "scope": "VGG-only partial replacement sensitivity; other candidates and VTAB/EX frozen",
+  "expected_cells": 10,
+  "completed_cells": 10,
+  "errors": [],
+  "all_sources_match": true,
+  "max_reff_delta": 0.00037738918547347566,
+  "max_sa_delta": 2.722568392954372e-08,
+  "partial_replacement": {
+    "rankme_regret": 0.13340909090909084,
+    "ssr_regret": 0.06886363636363632,
+    "paired_difference": -0.06454545454545454,
+    "cluster_ci": [
+      -0.1219047619047619,
+      -0.01975
+    ],
+    "cluster_p": 0.00194,
+    "wilcoxon_p": 0.003284635507949973,
+    "changed_selections": 0
+  }
+}

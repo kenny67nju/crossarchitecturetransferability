@@ -1,0 +1,13 @@
+test_score_is_invariant_to_right_orthogonal_rotation (test_disco.TestDisco.test_score_is_invariant_to_right_orthogonal_rotation) ... ok
+test_separable_features_score_above_shuffled_labels (test_disco.TestDisco.test_separable_features_score_above_shuffled_labels) ... ok
+test_spectral_ratios_cover_the_full_spectrum (test_disco.TestDisco.test_spectral_ratios_cover_the_full_spectrum) ... ok
+test_dimension_mismatch_is_rejected (test_final_metrics.FinalMetricsTest.test_dimension_mismatch_is_rejected) ... ok
+test_final_mv_support_and_selection (test_final_metrics.FinalMetricsTest.test_final_mv_support_and_selection) ... ok
+test_joint_rotation_invariance (test_final_metrics.FinalMetricsTest.test_joint_rotation_invariance) ... ok
+test_rankme_uses_singular_values (test_final_metrics.FinalMetricsTest.test_rankme_uses_singular_values) ... ok
+test_ssr_formula_and_clip (test_final_metrics.FinalMetricsTest.test_ssr_formula_and_clip) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.061s
+
+OK

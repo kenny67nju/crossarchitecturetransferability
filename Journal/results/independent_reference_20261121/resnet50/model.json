@@ -1,0 +1,19 @@
+{
+  "candidate": "resnet50",
+  "encoder_state_sha256": "7fa3dce5f938f05777cedf63434af444e809f1eb1744baa50f4569fd37d44f31",
+  "source_model_sha256": "1f3ad34a478b5a455b90cf2b12ec939d2f1f334cb64808a72333ea44cbf706ed",
+  "transport": {
+    "method": "pinned_hf_mirror",
+    "endpoint": "https://hf-mirror.com",
+    "repo_id": "timm/resnet50.a1_in1k",
+    "revision": "767268603ca0cb0bfe326fa87277f19c419566ef",
+    "filename": "model.safetensors",
+    "sha256": "773525d5821de224f8f30c33377b7a795d7863e08522698200d3217d3f2a41bb",
+    "size": 102469840,
+    "metadata_source": "https://huggingface.co/api/models/timm/resnet50.a1_in1k?blobs=true",
+    "cached": false,
+    "seconds": 113.44018129166216,
+    "attempts": 1,
+    "encoder_validation": "exact_prior_encoder_hash_and_transform_match"
+  }
+}

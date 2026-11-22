@@ -1,0 +1,6 @@
+# Experiment dependencies. Freeze the actual server environment before a run.
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+scikit-learn>=1.2.2
+threadpoolctl>=3.1
