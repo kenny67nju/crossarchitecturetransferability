@@ -1,9 +1,0 @@
-# Journal clean-rebuild abstract
-
-## English
-
-RankMe evaluates pretrained representations using effective rank, but comparisons across architectures can be confounded by feature width. Under an isotropic random-feature model at fixed aspect ratio, its effective rank scales as $\Theta(d)$. Subspace-Corrected Ranking (SCR) augments the target spectrum with target--reference geometry computed within each candidate encoder. Its default member, SSR‡, subtracts log subspace alignment from log effective rank. We reconstruct all features and linear probes for three fixed candidate pools, obtaining 1,273 pool--model--target records. Across 22 pool--task units, SSR‡ reduces mean selection regret from $0.1499$ to $0.0912$ relative to RankMe; the difference is $-0.0586$ with target-name-clustered 95% interval $[-0.1147,-0.0139]$. Width association decreases but remains present. Auxiliary experiments qualify this result: some spectral and intrinsic-dimension controls attain lower mean regret than the default score; two-stage screening saves nominal candidate evaluations but loses selection quality; and reference composition and retained subspace dimension affect performance. These findings support reference-relative geometry as useful information on the reconstructed pools, while limiting claims of universal superiority or robust low-budget selection.
-
-## 中文
-
-RankMe 用有效秩评估预训练表示，但跨架构比较可能受到特征宽度混淆。在固定长宽比的各向同性随机特征模型下，其有效秩按 $\Theta(d)$ 缩放。子空间校正排序（SCR）在目标谱之外，引入同一候选编码器内部的目标--参考几何。默认成员 SSR‡ 用对数有效秩减去对数子空间对齐度。本文重新提取三个固定候选池的全部特征并重建线性探针真值，得到 1273 个池--模型--目标记录。在 22 个池--任务单元上，SSR‡ 相比 RankMe 将平均选择遗憾从 $0.1499$ 降至 $0.0912$；差值为 $-0.0586$，按目标名称聚类的 95% 区间为 $[-0.1147,-0.0139]$。宽度关联减弱但未消失。辅助实验同时限定了这一结论：部分谱截断及内在维度对照的平均遗憾低于默认分数；两阶段筛选节省名义候选评估次数，但损失选择质量；参考组成及保留子空间维数影响结果。这些发现支持参考相对几何在所重建模型池中的价值，但不支持普遍优越性或稳健低预算选择的更强主张。

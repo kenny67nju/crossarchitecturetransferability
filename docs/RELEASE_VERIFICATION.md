@@ -25,7 +25,7 @@ python code/build_camera_ready_pdfs.py --language both
 python code/audit_camera_ready_pdfs.py
 ```
 
-Expected pagination is 10 content pages / 26 total in English and 9 / 19 in Chinese. The complete papers contain appendices and checklist. Compatibility copies and optional appendix extracts are generated locally but excluded from the release.
+Expected pagination is 10 content pages / 26 total in English and 9 / 20 in Chinese. The complete papers contain appendices and checklist. Compatibility copies and optional appendix extracts are generated locally but excluded from the release.
 
 ## Manual checks
 

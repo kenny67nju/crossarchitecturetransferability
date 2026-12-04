@@ -1,9 +1,0 @@
-{
-  "code/rebuild_benchmark.py": "b0cf35884431c0a1f2295774abde574211a590a3d4113d98ca76532d912ff8cf",
-  "code/mirror_transport.py": "1cd49026a975db6a5c9a84f2bf94e3284f4daa929ea40645157ba21c35cd6412",
-  "code/freeze_mirror_manifest.py": "c6713519db8a63ed029ace71ba07637faea35161fb43ff90917757bee11fb5b6",
-  "code/validate_mirror_sources.py": "b987e223813873f22481aa7eabe780079059665f0956d55d663383fddcc49acc",
-  "configs/mirror_weights_20261121.json": "8ae9d60a1a98cf29a021814dcc85ff1b61b880d5a5c6e4cbb2f56aa759ddc6a5",
-  "configs/mirror_encoder_expectations_20261121.json": "669837a0b575597e0dfc3c8105781ecbfc24943259b6bcb53b4c703bc25c4341",
-  "tests/test_mirror_transport.py": "c199f416b9c28e8abe5e29bc4c57fde643251ef9a0c36ec8df567c89b4c13086"
-}

@@ -1,9 +1,0 @@
-{
-  "scope": "Published camera-ready confirmed by user; protocol comparison, not an isolated scoring-code intervention",
-  "original_files_unchanged": true,
-  "source_files": {
-    "Journal/results/baseline_audit_20261121/independent_common22.csv": "075711208cf5d7b98a4f73303fc31463b6e1097e0bda85106631d4c914439b5f",
-    "Journal/results/rebuild_20261121_local/complete_pool_units.csv": "fc17c6ff30c89bf5f0acd662312878f6eeaf848bf6e82c64c5a90c5f0b447ca4",
-    "paper/Paper06_camera_ready_en.pdf": "6f6b37dea9078ed55bc836bf94ee2f858a5b1095c9a71e0a0c3bce9dc4bea03b"
-  }
-}
