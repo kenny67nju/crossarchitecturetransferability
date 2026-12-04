@@ -1,6 +1,0 @@
-pool,setting,regret,n_tasks
-VTAB,five_reference_loo,0.039999999999999994,7
-VTAB,four_reference_loo,0.0842857142857143,7
-VTAB,stl10,0.08071428571428571,7
-VTAB,stl10_cifar10,0.05785714285714285,7
-VTAB,stl10_flowers,0.08071428571428571,7

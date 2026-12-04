@@ -1,7 +1,0 @@
-published_method,rebuild_method,published_regret,rebuild_regret,published_evaluations,rebuild_evaluations
-random_exact,S1_Random,0.1913949579831932,0.1515042016806721,1.0,1.0
-rankme,S2_Flat_RankMe,0.1439999999999999,0.1569999999999999,119.0,119.0
-ssr_dagger,S3_Flat_SSR,0.0979999999999999,0.1369999999999999,119.0,119.0
-two_stage_rankme_then_rankme,S4_RankMe_RankMe,0.1439999999999999,0.1369999999999999,38.0,38.0
-two_stage_ssr_dagger_then_rankme,S5_SSR_RankMe,0.1019999999999999,0.1509999999999999,38.0,37.2
-two_stage_rankme_uid_then_rankme,S7_UID_RankMe,0.0579999999999999,0.102,37.4,37.4

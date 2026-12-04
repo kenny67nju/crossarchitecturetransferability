@@ -3,7 +3,7 @@
 ## 论文
 
 - [英文完整 camera-ready PDF](../paper/Paper06_camera_ready_en.pdf)：正文 10 页，总计 26 页。
-- [中文完整译稿](../paper/Paper06_camera_ready_zh.pdf)：正文 9 页，总计 19 页。
+- [中文完整译稿](../paper/Paper06_camera_ready_zh.pdf)：正文 9 页，总计 20 页。
 
 两份都包含披露、参考文献、附录和 checklist。当前源文件仍名为 main_v18.tex / main_v18_zh.tex，不代表旧投稿稿件。combined 和 supplement 中英文四份 PDF 仅本地保留，构建时可重新生成。
 
@@ -30,7 +30,7 @@
 
 ## 仅保留在本地
 
-archive/ 整个目录、旧 rebuttal、过程性审计报告、旧评分表、一次性补跑/迁移脚本、特征缓存、日志、下载的第三方 PDF 和备份均不属于当前公开版本。
+Journal/ 中的会后研究、poster/ 和 ppt/ 中的展示材料、archive/ 整个目录、本地助手配置、旧 rebuttal、过程性审计报告、旧评分表、一次性补跑/迁移脚本、特征缓存、日志、下载的第三方 PDF 和备份均不属于当前公开版本。
 通过取消 Git 跟踪保留原路径文件，不删除本地原始资料。
 .gitignore 采用公开文件白名单，新增发布文件需同时更新 RELEASE_FILES.txt 和忽略规则。
 

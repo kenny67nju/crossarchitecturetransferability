@@ -1,7 +1,0 @@
-{
-  "job": 20,
-  "total_jobs": 170,
-  "phase": "small",
-  "candidate": "densenet169.torchvision_tv_v1",
-  "state": "running"
-}

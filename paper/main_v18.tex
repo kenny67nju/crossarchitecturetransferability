@@ -365,7 +365,7 @@ RankMe can confound feature width with representation quality when selecting amo
 
 \clearpage
 \begin{ack}
-This work was supported by the ``111 Center'' (No.~B26023) and the Fundamental and Interdisciplinary Disciplines Breakthrough Plan of the Ministry of Education of China (No.~JYB2025XDXM118).
+This work was supported by the ``111 Center'' (No.~B26023) and the Fundamental and Interdisciplinary Disciplines Breakthrough Plan of the Ministry of Education of China (No.~JYB2025XDXM118). Backed by Huawei's AI Hundred Schools Program, the experimental and computational work in this research leveraged AI compute resources alongside the Huawei Cloud AI Compute Service.
 
 \noindent\textbf{Competing interests:} The authors declare no competing interests.
 \end{ack}
@@ -522,13 +522,15 @@ Table~\ref{tab:sota_flat} gives the complete-support auxiliary comparison.
 \section{Experimental Environment and Compute Accounting}
 \label{app:environment}
 
-\textbf{NPU feature extraction.} The MV/EX DiSCO feature-extraction launcher uses PyTorch with \texttt{torch\_npu}/Ascend, four NPU devices (0--3), one model shard per device, batch size $64$, inference mode, and float32 caches. Hardware provenance is not complete for every cached feature file.
+Feature extraction used both NVIDIA GPU and Huawei Ascend NPU platforms; cached-feature analyses ran on CPUs.
+
+\textbf{NPU feature extraction.} The Huawei Cloud ModelArts instance (\texttt{modelarts.bm.npu.arm.8snt9b1.d}) provides eight Ascend 910B NPUs with $32$\,GB device memory each, $192$ vCPUs, $1536$\,GiB system memory, and $1200$\,GB SSD storage. The MV/EX DiSCO feature-extraction runs used four of these NPUs (devices 0--3), not all eight. The launcher uses PyTorch with \texttt{torch\_npu}/Ascend, one model shard per active device, batch size $64$, inference mode, and float32 caches. Hardware provenance is not complete for every historical cached feature file.
 
 \textbf{Cached-feature analysis.} DiSCO, linear probes, reference comparisons, and bootstrap use CPU-based NumPy/SciPy/scikit-learn routines. The MV/EX DiSCO launcher uses $16$ workers; caching avoids repeating encoder inference for each score.
 
 \textbf{VGG extraction environment.} The two VGG models use an NVIDIA L20 (about $46$\,GB), batch size $64$, float32 caches, PyTorch 2.5.1+cu124, torchvision 0.20.1, Python 3.11.11, NumPy 1.26.4, SciPy 1.15.3, and scikit-learn 1.6.1. The host exposes $16$ CPU threads and about $123$\,GiB RAM; scoring is capped at eight threads. LP uses seed-0 stratified $800/200$ splits, train-only StandardScaler, $C=1$, lbfgs, and max\_iter=1000. An isolated sklearn 1.2.2 comparison changes some VGG LPs but not the headline regrets. Cache and script hashes and generation timestamps are recorded.
 
-\textbf{Reporting scope.} Section~\ref{sec:twostage} counts candidate--task evaluations, not runtime, energy, or hardware speedups; reference setup is additional. Incomplete historical hardware, software, and runtime records preclude full compute reporting (Checklist: ``No'').
+\textbf{Reporting scope.} Section~\ref{sec:twostage} counts candidate--task evaluations, not runtime, energy, or hardware speedups; reference setup is additional. Historical per-run timing records remain incomplete, preventing execution-time and total-compute reporting for all experiments (Checklist: ``No'').
 
 \clearpage
 \renewcommand{\thepage}{C\arabic{page}}

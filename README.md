@@ -9,12 +9,12 @@ This repository provides scoring and analysis code, final result tables, provena
 ## Camera-ready papers and checkout
 
 - [English camera-ready PDF](paper/Paper06_camera_ready_en.pdf): 10 content pages, 26 pages total.
-- [Chinese translation PDF](paper/Paper06_camera_ready_zh.pdf): 9 content pages, 19 pages total.
+- [Chinese translation PDF](paper/Paper06_camera_ready_zh.pdf): 9 content pages, 20 pages total.
 
-Both files include the disclosures, references, appendices, and checklist. Use the English PDF for the conference submission. `main` is the public entry point; `codex/camera-ready` is the camera-ready maintenance branch. To explicitly check out that branch:
+Both files include the disclosures, references, appendices, and checklist. Use the English PDF for the conference submission. The `main` branch contains the final conference release:
 
 ```sh
-git clone --branch codex/camera-ready https://github.com/kenny67nju/crossarchitecturetransferability.git
+git clone --branch main https://github.com/kenny67nju/crossarchitecturetransferability.git
 cd crossarchitecturetransferability
 python3 -m venv .venv
 source .venv/bin/activate
@@ -106,7 +106,7 @@ The complete deliverables are [`paper/Paper06_camera_ready_en.pdf`](paper/Paper0
 | `docs/RELEASE_VERIFICATION.md` | Reproduction checks and their limits |
 | `RELEASE_FILES.txt` | Explicit public-release file list |
 
-The entire `archive/` directory, old author responses, working reports, superseded score tables, repair-run scripts and third-party paper downloads are excluded from the current public snapshot. Local originals are preserved. `.gitignore` uses an explicit release allowlist to prevent accidental re-uploads; update it together with `RELEASE_FILES.txt` when adding a public file. This cleanup does not rewrite Git history: previously committed material remains accessible in older commits. No raw images, weights, or feature caches are included.
+Post-conference research in `Journal/`, presentation materials in `poster/` and `ppt/`, the entire `archive/` directory, local assistant configuration, old author responses, working reports, superseded score tables, repair-run scripts and third-party paper downloads are excluded from the current public snapshot. Local originals are preserved. `.gitignore` uses an explicit release allowlist to prevent accidental re-uploads; update it together with `RELEASE_FILES.txt` when adding a public file. This cleanup does not rewrite Git history: previously committed material remains accessible in older commits. No raw images, weights, or feature caches are included.
 
 ## Data access, attribution, and limitations
 
