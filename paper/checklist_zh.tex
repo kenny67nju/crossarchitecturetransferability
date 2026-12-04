@@ -38,7 +38,7 @@
 \item \textbf{实验计算资源}
 \item[] 问题：论文是否为每项实验提供充分的计算资源、内存和运行时间信息？
 \item[] 回答：\answerNo{}
-\item[] 说明：附录~\ref{app:environment} 描述了NVIDIA L20 VGG 提取及有记录的华为昇腾 NPU 特征提取启动器、四设备分片配置及基于 CPU 的缓存特征分析。历史运行未一致保留精确硬件规格、软件版本快照和完整的逐次运行时间，因此现有信息仍不足以构成完整的计算资源报告。前向评估次数与实测运行时间加速比已作区分。
+\item[] 说明：附录~\ref{app:environment} 描述了 NVIDIA L20 GPU 与华为 Ascend 910B NPU 上的特征提取，以及基于 CPU 的缓存特征分析。文中给出 ModelArts 实例、四张实际使用的 NPU（每张设备内存 32 GB）、192 vCPU、1536 GiB 系统内存和 1200 GB SSD 存储，并另列 VGG 主机配置。历史逐次运行时间记录仍不完整，尚无法报告所有实验的运行时间和总计算量。候选评估次数不代表实测运行时间加速比。
 
 \item \textbf{伦理规范}
 \item[] 问题：研究是否在各方面符合 NeurIPS 伦理规范 \url{https://neurips.cc/public/EthicsGuidelines}？

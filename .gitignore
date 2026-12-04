@@ -1,4 +1,6 @@
-# Final public release only. Local files are preserved, not deleted.
+# Curated camera-ready release. Journal research stays local and is not published.
+# Journal must not be included in RELEASE_FILES.txt or force-added to Git.
+/Journal/
 # Update together with RELEASE_FILES.txt when adding a public file.
 /*
 !/code/
@@ -128,3 +130,11 @@
 !/results/vtab_official_pca128_g8.csv
 !/tests/test_disco.py
 !/tests/test_final_metrics.py
+
+# Post-conference research, presentation drafts, local tool configuration,
+# archives and intermediate artifacts are excluded by the allowlist above.
+# Keep these exclusions last so broad directory exceptions cannot re-include them.
+/Journal/
+/archive/
+/poster/
+/ppt/

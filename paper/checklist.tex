@@ -112,7 +112,7 @@
 \item {\bf Experiments compute resources}
     \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
     \item[] Answer: \answerNo{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: Appendix~\ref{app:environment} describes NVIDIA L20 VGG extraction and the documented Huawei Ascend NPU extraction launcher, the four-device sharding configuration, and CPU-based cached-feature analyses. Exact hardware specifications, software-version snapshots, and complete per-run runtimes were not consistently retained across historical runs, so the available information does not constitute full compute-resource reporting. Forward-evaluation counts are distinguished from wall-clock speedups.
+    \item[] Justification: Appendix~\ref{app:environment} documents feature extraction on both NVIDIA L20 GPUs and Huawei Ascend 910B NPUs, along with CPU-based cached-feature analyses. It specifies the ModelArts instance, four active NPUs with 32 GB device memory each, 192 vCPUs, 1536 GiB system memory, and 1200 GB SSD storage, as well as the separate VGG host configuration. Historical per-run timing records remain incomplete, so execution times and total compute cannot be reported for all experiments. Candidate-evaluation counts are not wall-clock speedups.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.

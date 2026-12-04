@@ -335,7 +335,7 @@ RankMe & $0.133$ & 零 & 目标谱 \\
 
 \clearpage
 \begin{ack}
-本工作得到“111 中心”（编号 B26023）和教育部基础学科与交叉学科突破计划（编号 JYB2025XDXM118）的支持。
+本工作得到“111 中心”（编号 B26023）和教育部基础学科与交叉学科突破计划（编号 JYB2025XDXM118）的支持。在华为“AI 百校计划”的支持下，本研究的实验与计算工作使用了 AI 算力资源及华为云 AI 算力服务。
 
 \noindent\textbf{利益冲突：}作者声明不存在利益冲突。
 \end{ack}
@@ -476,13 +476,15 @@ H_{\mathrm{ent}}(\mathbf p)=\log d+\log m_{1/2}-
 \section{实验环境与计算资源核算}
 \label{app:environment}
 
-\textbf{NPU 特征提取。}MV/EX DiSCO 特征提取启动器使用 PyTorch 与 \texttt{torch\_npu}/Ascend，四个 NPU 设备（0--3），每设备一个模型分片，批大小 64，推理模式与 float32 缓存。这并不能确定每份历史缓存的硬件来源。
+特征提取分别使用 NVIDIA GPU 和华为昇腾 NPU 平台；缓存特征分析在 CPU 上运行。
+
+\textbf{NPU 特征提取。}华为云 ModelArts 实例（\texttt{modelarts.bm.npu.arm.8snt9b1.d}）配备八张 Ascend 910B NPU，每张设备内存 $32$\,GB，并提供 $192$ vCPU、$1536$\,GiB 系统内存和 $1200$\,GB SSD 存储。MV/EX DiSCO 特征提取实际使用其中四张 NPU（设备 0--3），而非全部八张。启动器使用 PyTorch 与 \texttt{torch\_npu}/Ascend，每个启用设备一个模型分片，批大小 64，推理模式与 float32 缓存。这并不能确定每份历史缓存的硬件来源。
 
 \textbf{缓存特征分析。}DiSCO、线性探针、参考比较与 bootstrap 使用 CPU 上的 NumPy/SciPy/scikit-learn 程序。MV/EX DiSCO 启动器使用 $16$ 个工作进程；缓存避免为不同分数重复编码器推理。
 
 \textbf{VGG 提取环境。}两个 VGG 模型使用 NVIDIA L20（约 46\,GB）、批大小 64、float32 缓存、PyTorch 2.5.1+cu124、torchvision 0.20.1、Python 3.11.11、NumPy 1.26.4、SciPy 1.15.3 和 scikit-learn 1.6.1。主机暴露 16 个 CPU 线程、约 123\,GiB 内存，评分限制为八线程。LP 使用 seed=0 分层 800/200 划分、仅在训练集拟合 StandardScaler、$C=1$、lbfgs、max\_iter=1000。隔离的 sklearn 1.2.2 对照改变部分 VGG LP，但不改变主实验遗憾。缓存和脚本哈希、实际生成时间均已记录。
 
-\textbf{报告范围。}第 6 节统计候选--任务评估次数，而非运行时间、能耗或硬件加速比；参考初始化另计。历史硬件、软件和运行时间记录不完整，无法完整报告计算资源，检查清单中该项仍回答“否”。
+\textbf{报告范围。}第 6 节统计候选--任务评估次数，而非运行时间、能耗或硬件加速比；参考初始化另计。历史逐次运行时间记录仍不完整，尚无法报告所有实验的运行时间和总计算量，因此检查清单中该项仍回答“否”。
 
 \clearpage
 \renewcommand{\thepage}{C\arabic{page}}
